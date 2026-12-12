@@ -4,252 +4,594 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>LV CS Site app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-canvas: #eef2f6;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --ink: #0b1220;
+    --ink-secondary: #334155;
+    --ink-muted: #64748b;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.15);
+    --brand-primary: #0f172a;
+    --accent-emerald: #059669;
+    --accent-emerald-hover: #047857;
+    --accent-emerald-tint: #ecfdf5;
+    --accent-blue: #2563eb;
+    --accent-blue-hover: #1d4ed8;
+    --accent-rose: #e11d48;
+    --accent-amber: #d97706;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+    --shadow-float: 0 20px 45px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    --shadow-modal: 0 28px 60px -15px rgba(2, 6, 23, 0.55);
+  }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #f1f5f9;
-    color: #0f172a;
-    line-height: 1.4;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(5, 150, 105, 0.06) 0%, transparent 42%),
+      radial-gradient(circle at 88% 4%, rgba(37, 99, 235, 0.06) 0%, transparent 45%);
+    color: var(--ink);
+    line-height: 1.48;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   button, input, select, textarea { font-family: inherit; }
-  button { cursor: pointer; }
+  button {
+    cursor: pointer;
+    transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  }
+  button:active:not(:disabled) { transform: scale(0.98); }
   .hidden { display: none !important; }
 
-  /* Login View */
+  /* ==================== MODERN LOGIN VIEW ==================== */
   #login-view {
     min-height: 100vh;
-    background: #0f172a;
+    background:
+      radial-gradient(ellipse at 18% 15%, rgba(16, 185, 129, 0.22) 0%, transparent 48%),
+      radial-gradient(ellipse at 85% 82%, rgba(37, 99, 235, 0.24) 0%, transparent 50%),
+      linear-gradient(145deg, #060b16 0%, #0f172a 52%, #111c33 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  #login-view::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
   }
   .login-card {
+    position: relative;
     width: 100%;
-    max-width: 390px;
-    background: #ffffff;
-    border-radius: 18px;
-    padding: 26px 24px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    max-width: 410px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-xl);
+    padding: 34px 30px;
+    box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: cardRise 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .login-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin: 0 auto 12px;
   }
   .login-title {
     text-align: center;
-    font-size: 22px;
+    font-size: 25px;
     font-weight: 800;
+    letter-spacing: -0.03em;
     color: #0f172a;
-    margin-bottom: 20px;
+    margin-bottom: 6px;
   }
-  .field-group { margin-bottom: 13px; }
+  .login-subtitle {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+  .field-group { margin-bottom: 15px; }
   .field-label {
     display: block;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    color: #475569;
-    margin-bottom: 4px;
-    letter-spacing: 0.4px;
+    color: var(--ink-secondary);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
   }
   .input-box {
     width: 100%;
-    padding: 11px 13px;
+    padding: 11.5px 14px;
     border: 1.5px solid #cbd5e1;
-    border-radius: 11px;
+    border-radius: var(--radius-sm);
     font-size: 14px;
-    background: #f8fafc;
-    color: #0f172a;
+    font-weight: 500;
+    background: var(--surface-2);
+    color: var(--ink);
     outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   }
-  .input-box:focus { border-color: #059669; background: #ffffff; }
+  .input-box:hover { border-color: #94a3b8; background: #ffffff; }
+  .input-box:focus {
+    border-color: var(--accent-emerald);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+  }
+  .pass-wrap { position: relative; display: flex; align-items: center; }
+  .pass-wrap .input-box { padding-right: 68px; }
+  .pass-eye-btn {
+    position: absolute;
+    right: 7px;
+    background: #e2e8f0;
+    border: none;
+    color: var(--ink-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+  }
+  .pass-eye-btn:hover { background: #cbd5e1; color: var(--ink); }
   .btn-primary {
     width: 100%;
-    padding: 13px;
-    background: #059669;
+    padding: 13.5px 18px;
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
     color: #ffffff;
     border: none;
-    border-radius: 12px;
-    font-size: 15px;
+    border-radius: var(--radius-sm);
+    font-size: 14.5px;
     font-weight: 700;
+    letter-spacing: 0.01em;
     margin-top: 6px;
+    box-shadow: 0 6px 16px -3px rgba(5, 150, 105, 0.38);
   }
-  .btn-primary:active { background: #047857; }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    box-shadow: 0 10px 22px -4px rgba(5, 150, 105, 0.45);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
   .err-box {
-    margin-top: 10px;
-    padding: 10px 12px;
+    margin-top: 13px;
+    padding: 10px 13px;
     background: #fef2f2;
     border: 1px solid #fecaca;
     color: #b91c1c;
-    border-radius: 10px;
-    font-size: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
     font-weight: 600;
   }
 
-  /* App Shell */
+  /* ==================== MODERN TOPBAR & SEGMENTED TABS ==================== */
   .topbar {
     position: sticky; top: 0; z-index: 40;
-    background: #0f172a; color: #ffffff;
-    padding: 11px 14px;
+    background: rgba(11, 18, 32, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #ffffff;
+    padding: 13px 18px;
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 6px 24px rgba(2, 6, 23, 0.22);
   }
-  .topbar-app { font-size: 11px; font-weight: 800; color: #34d399; text-transform: uppercase; letter-spacing: 0.5px; }
-  .topbar-title { font-size: 14px; font-weight: 800; }
-  .topbar-sub { font-size: 11px; color: #94a3b8; }
-  .topbar-actions { display: flex; gap: 6px; }
+  .topbar-left { display: flex; align-items: center; gap: 11px; }
+  .topbar-logo-badge {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: #fff;
+    letter-spacing: -0.02em;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    flex-shrink: 0;
+  }
+  .topbar-app {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #34d399;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+  }
+  .topbar-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 1px;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+  }
+  .topbar-sub { font-size: 11.5px; font-weight: 600; color: #cbd5e1; }
+  .topbar-actions { display: flex; gap: 8px; }
   .btn-sm-dark {
-    background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
-    padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 600;
   }
+  .btn-sm-dark:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
   .btn-sm-red {
-    background: #7f1d1d; color: #fecaca; border: 1px solid #991b1b;
-    padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+    background: rgba(225, 29, 72, 0.18);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.32);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
   }
+  .btn-sm-red:hover { background: #e11d48; color: #ffffff; border-color: #e11d48; }
 
   .nav-tabs {
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-hairline);
     display: flex;
-    position: sticky; top: 58px; z-index: 30;
+    justify-content: center;
+    padding: 8px 14px;
+    position: sticky; top: 62px; z-index: 30;
+  }
+  .nav-tabs-inner {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    max-width: 960px;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 13px;
   }
   .nav-tab {
-    flex: 1; padding: 11px 6px;
-    background: none; border: none; border-bottom: 3px solid transparent;
-    font-size: 12px; font-weight: 700; color: #64748b;
+    flex: 1;
+    padding: 9px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #475569;
   }
-  .nav-tab.active { color: #059669; border-bottom-color: #059669; background: #f0fdf4; }
+  .nav-tab:hover:not(.active) {
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .nav-tab.active {
+    color: #0f172a;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
 
-  .container { max-width: 980px; margin: 0 auto; padding: 14px; padding-bottom: 60px; }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 72px; }
   .card {
-    background: #ffffff; border: 1px solid #e2e8f0;
-    border-radius: 14px; padding: 14px; margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    background: var(--surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
   }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
   @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
 
-  .status-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px; }
-  .status-lbl { font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-  .status-val { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
-  .status-sub { font-size: 11px; color: #64748b; margin-top: 2px; word-break: break-word; }
+  /* ==================== KPI & STATUS TILES ==================== */
+  .status-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  button.status-box:hover {
+    transform: translateY(-1px);
+    border-color: rgba(15, 23, 42, 0.22);
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+  }
+  .status-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .status-val {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .status-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; word-break: break-word; }
 
+  /* ==================== HERO PUNCH ACTION CARDS ==================== */
   .punch-btn {
-    border: none; border-radius: 16px; padding: 18px 12px;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 22px 16px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; color: #ffffff; font-weight: 800;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 800;
+    position: relative;
+    overflow: hidden;
   }
-  .punch-in-btn { background: #059669; }
-  .punch-out-btn { background: #e11d48; }
-  .punch-btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
-  .punch-btn-title { font-size: 16px; margin-top: 4px; }
-  .punch-btn-sub { font-size: 11px; font-weight: 500; opacity: 0.9; margin-top: 2px; }
+  .punch-in-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
+    box-shadow: 0 12px 26px -6px rgba(5, 150, 105, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .punch-in-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -6px rgba(5, 150, 105, 0.55);
+  }
+  .punch-out-btn {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 60%, #be123c 100%);
+    box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .punch-out-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -6px rgba(225, 29, 72, 0.52);
+  }
+  .punch-btn:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .punch-icon-ring {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+  .punch-btn:disabled .punch-icon-ring { background: rgba(148, 163, 184, 0.18); }
+  .punch-btn-title { font-size: 16px; margin-top: 4px; letter-spacing: 0.02em; }
+  .punch-btn-sub { font-size: 11.5px; font-weight: 600; opacity: 0.92; margin-top: 2px; }
 
-  /* Camera & GPS Box */
+  /* ==================== CAMERA & GPS CAPTURE PANEL ==================== */
   .cam-panel {
-    background: #0f172a; color: #ffffff; border-radius: 16px;
-    padding: 14px; margin-bottom: 12px;
+    background: linear-gradient(165deg, #0b1220 0%, #131c31 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-float);
   }
-  .cam-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .cam-title { font-size: 13.5px; font-weight: 800; color: #6ee7b7; }
+  .cam-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cam-title { font-size: 14.5px; font-weight: 800; color: #34d399; letter-spacing: -0.01em; }
   .gps-card {
-    background: #1e293b; border: 1px solid #334155; border-radius: 11px;
-    padding: 10px; margin-bottom: 10px; font-size: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 12px 13px;
+    margin-bottom: 12px;
+    font-size: 12px;
   }
   .video-wrap {
-    position: relative; background: #000000; border-radius: 12px;
-    overflow: hidden; min-height: 230px; display: flex; align-items: center; justify-content: center;
-    border: 1px solid #334155;
+    position: relative; background: #030712; border-radius: var(--radius-md);
+    overflow: hidden; min-height: 235px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
   #selfie-video { width: 100%; max-height: 300px; object-fit: cover; transform: scaleX(-1); display: block; }
-  .fallback-cam { padding: 18px; text-align: center; }
+  .fallback-cam { padding: 22px; text-align: center; }
   .btn-cam-native {
-    display: inline-block; background: #059669; color: #ffffff;
-    padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-top: 8px;
+    display: inline-block;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 10px;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
   }
   .btn-confirm {
-    width: 100%; padding: 14px; background: #10b981; color: #052e16;
-    border: none; border-radius: 12px; font-size: 15px; font-weight: 800; margin-top: 10px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    color: #022c22;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 12px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.38);
   }
-  .btn-confirm:disabled { background: #334155; color: #94a3b8; }
+  .btn-confirm:hover:not(:disabled) { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; }
+  .btn-confirm:disabled { background: #334155; color: #94a3b8; box-shadow: none; }
 
-  /* Buttons */
-  .btn-emerald { background: #059669; color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
-  .btn-blue { background: #0284c7; color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
-  .btn-slate { background: #1e293b; color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
-  .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; }
-  .btn-danger-xs { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  /* ==================== ACTION BUTTONS ==================== */
+  .btn-emerald {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #fff; border: none; padding: 9.5px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+  }
+  .btn-emerald:hover { background: linear-gradient(135deg, #047857 0%, #065f46 100%); transform: translateY(-1px); }
+  .btn-blue {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #fff; border: none; padding: 9.5px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.26);
+  }
+  .btn-blue:hover { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); transform: translateY(-1px); }
+  .btn-slate {
+    background: #0f172a;
+    color: #fff; border: none; padding: 9.5px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+  }
+  .btn-slate:hover { background: #1e293b; transform: translateY(-1px); }
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #fff; border: none; padding: 9.5px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.24);
+  }
+  .btn-amber:hover { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); transform: translateY(-1px); }
+  .btn-outline {
+    background: #ffffff;
+    color: var(--ink-secondary);
+    border: 1.5px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-outline:hover { background: var(--surface-2); border-color: #94a3b8; color: var(--ink); }
+  .btn-danger-xs {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .btn-danger-xs:hover { background: #fee2e2; border-color: #fca5a5; }
 
-  /* Al Fanar Expense Record Sheet */
-  .sheet-scroll { overflow-x: auto; border: 2px solid #000; background: #fff; }
+  /* ==================== AL FANAR EXPENSE RECORD SHEET (PRESERVED EXACT) ==================== */
+  .sheet-scroll { overflow-x: auto; border: 2px solid #000; background: #fff; border-radius: 6px; }
   .alfanar-table { width: 100%; min-width: 720px; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11px; color: #000; }
   .alfanar-table th, .alfanar-table td { border: 1px solid #000; padding: 4px 6px; }
   .alfanar-yellow { background: #FFFF00 !important; font-weight: 700; text-align: center; }
   .alfanar-title { font-size: 15px; font-weight: 700; text-align: center; }
   .alfanar-sub { font-size: 12.5px; font-weight: 700; text-align: center; }
 
-  /* Compact Coordinator PDF Feed */
-  .pdf-row {
+  /* ==================== SUBMISSION ROWS & PILL BADGES ==================== */
+  .sub-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    padding: 9px 12px;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    margin-bottom: 6px;
-    transition: background 0.15s ease;
+    gap: 10px;
+    padding: 13px 15px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
-  .pdf-row.unviewed {
-    background: #f0fdf4;
+  .sub-row:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
+    border-color: #10b981;
+  }
+  .sub-row.unviewed {
+    background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 65%);
     border-left: 4px solid #059669;
   }
-  .pdf-row.viewed {
+  .sub-row.viewed {
     background: #ffffff;
     border-left: 4px solid #cbd5e1;
   }
   .badge-unviewed {
     background: #dcfce7;
     color: #15803d;
+    border: 1px solid #bbf7d0;
     font-size: 10.5px;
     font-weight: 800;
-    padding: 3px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
     text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
   .badge-viewed {
     background: #f1f5f9;
     color: #475569;
+    border: 1px solid #e2e8f0;
     font-size: 10.5px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
     text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-edited {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
   .badge-notified {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: #dbeafe;
+    color: #1d4ed8;
     font-size: 10px;
     font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
   }
 
-  /* Modal */
+  /* ==================== MODALS ==================== */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.75);
+    position: fixed; inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 99;
+    animation: fadeIn 0.18s ease-out;
   }
-  .modal-card { background: #fff; border-radius: 16px; max-width: 480px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto; }
+  .modal-card {
+    background: #fff;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    max-width: 520px; width: 100%; padding: 22px; max-height: 92vh; overflow-y: auto;
+    box-shadow: var(--shadow-modal);
+    animation: cardRise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-card-lg {
+    background: #fff;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    max-width: 900px; width: 100%; padding: 22px; max-height: 92vh; overflow-y: auto;
+    box-shadow: var(--shadow-modal);
+    animation: cardRise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
   .thumb-clickable {
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
   .thumb-clickable:hover {
-    transform: scale(1.04);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transform: scale(1.06);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.24);
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes cardRise {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   @media print {
@@ -265,7 +607,9 @@
 <!-- ==================== LOGIN VIEW ==================== -->
 <div id="login-view">
   <div class="login-card">
+    <div style="text-align:center;"><span class="login-brand-pill">● Al Fanar Field Operations</span></div>
     <h1 class="login-title">LV CS Site app</h1>
+    <div class="login-subtitle">Site Attendance & Expense Portal</div>
     <div id="login-box">
       <div class="field-group">
         <label class="field-label" for="login-username">Username</label>
@@ -273,7 +617,10 @@
       </div>
       <div class="field-group">
         <label class="field-label" for="login-password">Password</label>
-        <input id="login-password" class="input-box" type="password" onkeydown="if(event.key==='Enter') doLogin()" />
+        <div class="pass-wrap">
+          <input id="login-password" class="input-box" type="password" onkeydown="if(event.key==='Enter') doLogin()" />
+          <button type="button" id="login-eye-btn" class="pass-eye-btn" onclick="togglePasswordVisibility('login-password', 'login-eye-btn')" title="Show or Hide Password">👁️ Show</button>
+        </div>
       </div>
       <button type="button" class="btn-primary" onclick="doLogin()">Sign In</button>
       <div id="login-error" class="err-box hidden"></div>
@@ -284,10 +631,13 @@
 <!-- ==================== MAIN APP VIEW ==================== -->
 <div id="app-view" class="hidden">
   <header class="topbar">
-    <div>
-      <div class="topbar-app">LV CS Site app</div>
-      <div id="header-user-name" class="topbar-title">User</div>
-      <div id="header-user-role" class="topbar-sub">Role</div>
+    <div class="topbar-left">
+      <div class="topbar-logo-badge">LV</div>
+      <div>
+        <div class="topbar-app">LV CS Site app</div>
+        <!-- Top-Left Identity: User Name, Work Designation & File# (internal codes like TECH-01 / ENG-01 omitted) -->
+        <div id="header-user-name" class="topbar-title">User • Work Designation • File#</div>
+      </div>
     </div>
     <div class="topbar-actions">
       <button type="button" class="btn-sm-dark" onclick="openModal('modal-password')">Change Password</button>
@@ -297,15 +647,19 @@
 
   <!-- Field Staff Tabs -->
   <nav id="nav-staff" class="nav-tabs hidden">
-    <button type="button" id="tab-btn-punch" class="nav-tab active" onclick="switchTab('punch')">1. Punch In / Out</button>
-    <button type="button" id="tab-btn-myexp" class="nav-tab" onclick="switchTab('myexp')">2. Expense Record</button>
+    <div class="nav-tabs-inner">
+      <button type="button" id="tab-btn-punch" class="nav-tab active" onclick="switchTab('punch')">1. Punch In / Out</button>
+      <button type="button" id="tab-btn-myexp" class="nav-tab" onclick="switchTab('myexp')">2. Expense Record</button>
+    </div>
   </nav>
 
   <!-- Coordinator / Manager / Office Engineer Tabs -->
   <nav id="nav-coord" class="nav-tabs hidden">
-    <button type="button" id="tab-btn-coord-att" class="nav-tab active" onclick="switchTab('coord-att')">Attendance</button>
-    <button type="button" id="tab-btn-coord-exp" class="nav-tab" onclick="switchTab('coord-exp')">Expense Record <span id="unviewed-nav-badge" class="hidden" style="background:#059669;color:#fff;padding:1px 6px;border-radius:999px;font-size:10px;margin-left:3px;">0</span></button>
-    <button type="button" id="tab-btn-coord-team" class="nav-tab" onclick="switchTab('coord-team')">Team & Access</button>
+    <div class="nav-tabs-inner">
+      <button type="button" id="tab-btn-coord-att" class="nav-tab active" onclick="switchTab('coord-att')">Attendance</button>
+      <button type="button" id="tab-btn-coord-exp" class="nav-tab" onclick="switchTab('coord-exp')">Expense Record <span id="unviewed-nav-badge" class="hidden" style="background:#059669;color:#fff;padding:1px 6px;border-radius:999px;font-size:10px;margin-left:3px;">0</span></button>
+      <button type="button" id="tab-btn-coord-team" class="nav-tab" onclick="switchTab('coord-team')">Team & Access</button>
+    </div>
   </nav>
 
   <main class="container">
@@ -333,12 +687,12 @@
 
       <div class="grid-2" style="margin-bottom:12px;">
         <button type="button" id="btn-start-in" class="punch-btn punch-in-btn" onclick="startPunchFlow('IN')">
-          <span style="font-size:22px;">📷</span>
+          <div class="punch-icon-ring">📷</div>
           <span class="punch-btn-title">PUNCH IN</span>
           <span id="sub-start-in" class="punch-btn-sub">Live Selfie + Auto GPS</span>
         </button>
         <button type="button" id="btn-start-out" class="punch-btn punch-out-btn" onclick="startPunchFlow('OUT')">
-          <span style="font-size:22px;">🚪</span>
+          <div class="punch-icon-ring">🚪</div>
           <span class="punch-btn-title">PUNCH OUT</span>
           <span id="sub-start-out" class="punch-btn-sub">Punch In First</span>
         </button>
@@ -395,8 +749,29 @@
 
     <!-- ==================== STAFF: EXPENSE RECORD ==================== -->
     <section id="sec-myexp" class="hidden">
-      <div class="card">
-        <div style="font-size:14px;font-weight:800;margin-bottom:10px;">Add Site Expense (Open Dates)</div>
+      <div id="editing-submission-banner" class="hidden" style="background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;padding:11px 13px;border-radius:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <strong id="editing-submission-title">Editing Submitted Expense Sheet</strong>
+          <div style="font-size:11.5px;margin-top:2px;">Edit any expense line or supporting invoice in Step 1 & Step 2 below, then click <strong>Save & Re-Submit Updated Sheet</strong>.</div>
+        </div>
+        <button type="button" class="btn-outline" style="padding:5px 10px;font-size:11.5px;" onclick="cancelEditingSubmission()">+ Start New Expense Sheet</button>
+      </div>
+
+      <!-- STEP 1: WRITE ALL EXPENSES FIRST (FULLY EDITABLE) -->
+      <div class="card" style="border-left:4px solid #059669;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+          <div>
+            <span style="background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;">Step 1 of 2</span>
+            <span style="font-size:14.5px;font-weight:800;margin-left:6px;">Write All Expenses</span>
+          </div>
+          <span id="step1-item-count" style="font-size:11.5px;font-weight:700;color:#475569;">0 line item(s) added</span>
+        </div>
+
+        <div id="exp-edit-mode-notice" class="hidden" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;padding:8px 11px;border-radius:9px;font-size:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span id="exp-edit-mode-label"><strong>Editing Expense Line Item</strong></span>
+          <button type="button" class="btn-outline" style="padding:3px 9px;font-size:11px;" onclick="cancelEditExpenseLine()">Cancel Edit</button>
+        </div>
+
         <div class="grid-3">
           <div class="field-group">
             <label class="field-label">Date</label>
@@ -427,46 +802,100 @@
           </div>
         </div>
 
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-save-expense-line" class="btn-primary" style="flex:1;" onclick="addExpenseEntry()">+ Add Expense Line Item</button>
+        </div>
+
+        <!-- Editable List of Added Expense Line Items -->
+        <div id="staff-expense-manage-list" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- STEP 2: UPLOAD & EDIT SUPPORTING INVOICES (IMAGES OR PDF) -->
+      <div class="card" style="border-left:4px solid #0284c7;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+          <div>
+            <span style="background:#e0f2fe;color:#0369a1;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;">Step 2 of 2</span>
+            <span style="font-size:14.5px;font-weight:800;margin-left:6px;">Upload Supporting Invoices (Image or PDF)</span>
+          </div>
+          <span id="step2-invoice-count" style="font-size:11.5px;font-weight:700;color:#475569;">0 invoice(s) attached</span>
+        </div>
+
+        <div style="font-size:11.5px;color:#475569;margin-bottom:10px;">
+          After adding your expenses in Step 1, upload supporting invoice photos or PDFs below. You can assign an invoice to a specific expense line or attach it to the expense sheet, and add, replace, or remove invoices anytime before submitting.
+        </div>
+
         <div class="field-group">
-          <label class="field-label">Attach Invoices (Multiple Photos, Library Images, or PDFs)</label>
+          <label class="field-label" for="step2-target-expense">Link Invoice To Expense Item</label>
+          <select id="step2-target-expense" class="input-box" style="font-size:13px;"></select>
+        </div>
+
+        <div class="field-group" style="margin-bottom:6px;">
+          <label class="field-label">Upload Supporting Invoice File(s)</label>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <label class="btn-outline" style="cursor:pointer;">
               📷 Take Photo
-              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleInvoiceFiles(event)" />
+              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleStep2InvoiceFiles(event)" />
             </label>
             <label class="btn-outline" style="cursor:pointer;">
               🖼️ Photo Library (Multiple)
-              <input type="file" accept="image/*" multiple style="display:none;" onchange="handleInvoiceFiles(event)" />
+              <input type="file" accept="image/*" multiple style="display:none;" onchange="handleStep2InvoiceFiles(event)" />
             </label>
             <label class="btn-outline" style="cursor:pointer;">
               📄 Attach PDF(s)
-              <input type="file" accept="application/pdf" multiple style="display:none;" onchange="handleInvoiceFiles(event)" />
+              <input type="file" accept="application/pdf" multiple style="display:none;" onchange="handleStep2InvoiceFiles(event)" />
             </label>
           </div>
-          <div id="pending-attachments-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
         </div>
 
-        <button type="button" class="btn-primary" onclick="addExpenseEntry()">Save Expense Entry</button>
+        <!-- Editable List of Uploaded Supporting Invoices -->
+        <div id="step2-invoices-manage-list" style="margin-top:10px;"></div>
       </div>
 
-      <!-- Expense Record Sheet & Submit / Email Notification -->
+      <!-- Current Working Expense Record Sheet & Submit -->
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <span style="font-size:14px;font-weight:800;">Expense Record</span>
+          <span style="font-size:14px;font-weight:800;">Expense Record Preview & Submit</span>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button type="button" class="btn-blue" onclick="submitAndShareExpenseSheet()">Submit / Share Expense Record & Notify</button>
-            <button type="button" class="btn-emerald" onclick="exportAlFanarExcel('staff')">Download Excel (.xls)</button>
+            <button type="button" id="btn-submit-sheet" class="btn-blue" onclick="submitAndShareExpenseSheet()">Submit Expense Sheet & Invoices</button>
+            <button type="button" class="btn-emerald" onclick="exportCurrentStaffExcel()">Download Excel (.xls)</button>
             <button type="button" class="btn-slate" onclick="window.print()">Print / Save PDF</button>
+            <button type="button" class="btn-outline" style="color:#dc2626;border-color:#fca5a5;" onclick="promptDeletePreparedExpense()">🗑️ Delete Prepared Expense</button>
           </div>
         </div>
 
+        <div id="staff-delete-prepared-confirm" class="hidden" style="background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:10px;">
+          <div style="font-weight:800;margin-bottom:4px;">Delete this entire prepared expense sheet and attached invoices?</div>
+          <div style="font-size:11.5px;margin-bottom:8px;">This will clear all unsent line items and uploaded files in Step 1 & Step 2.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-danger-xs" style="padding:6px 12px;font-size:11.5px;" onclick="confirmDeletePreparedExpense()">Yes, Delete Prepared Expense</button>
+            <button type="button" class="btn-outline" style="padding:5px 10px;font-size:11.5px;" onclick="cancelDeletePreparedExpense()">Cancel</button>
+          </div>
+        </div>
+        <div id="staff-sub-delete-box" class="hidden" style="background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:10px;">
+          <div id="staff-sub-delete-title" style="font-weight:800;margin-bottom:4px;">Delete Submitted Expense Sheet?</div>
+          <div style="font-size:11.5px;margin-bottom:6px;">Deleting a submitted sheet will remove it and post an in-app deletion alert to the Coordinator/Manager.</div>
+          <input id="staff-sub-delete-reason" type="text" class="input-box" style="padding:7px 10px;font-size:12px;margin-bottom:8px;background:#fff;" placeholder="Optional reason for deletion (e.g., Duplicate entry / Wrong trip dates)..." />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-danger-xs" style="padding:6px 12px;font-size:11.5px;" onclick="confirmDeleteSubmittedExpense()">Confirm Delete & Notify Coordinator</button>
+            <button type="button" class="btn-outline" style="padding:5px 10px;font-size:11.5px;" onclick="cancelDeleteSubmittedExpense()">Cancel</button>
+          </div>
+        </div>
         <div id="staff-share-banner" class="hidden" style="background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:10px;"></div>
 
         <div id="print-sheet-area" class="sheet-scroll">
           <div id="staff-alfanar-preview"></div>
         </div>
+      </div>
 
-        <div id="staff-expense-manage-list" style="margin-top:12px;"></div>
+      <!-- Saved & Editable Submitted Expense Sheets (Kept for 6 Months) -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">My Submitted Expense Sheets (Saved & Editable)</div>
+            <div style="font-size:11.5px;color:#64748b;">Records & supporting invoices are retained for 6 months from upload date. Tap Edit to update any submission.</div>
+          </div>
+        </div>
+        <div id="staff-saved-submissions-list"></div>
       </div>
     </section>
 
@@ -516,50 +945,49 @@
       </div>
     </section>
 
-    <!-- ==================== COORDINATOR & MANAGER: EXPENSE RECORD (COMPACT PDF FEED + EMAIL NOTIFICATION) ==================== -->
+    <!-- ==================== COORDINATOR & MANAGER: EXPENSE RECORD ==================== -->
     <section id="sec-coord-exp" class="hidden">
-      <!-- Email Notification Settings Card -->
-      <div class="card" style="background:#f8fafc;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <div>
-            <div style="font-size:13px;font-weight:800;color:#0f172a;">Email Notifications on Expense Upload</div>
-            <div id="notify-status-line" style="font-size:11.5px;color:#475569;margin-top:2px;"></div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button type="button" class="btn-outline" style="padding:6px 10px;font-size:11.5px;" onclick="toggleNotifySettings()">Edit Email Settings</button>
-          </div>
-        </div>
 
-        <div id="notify-settings-panel" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;">
-          <div class="grid-2">
-            <div class="field-group">
-              <label class="field-label">Coordinator / Manager Email Address</label>
-              <input id="notify-email-input" type="email" class="input-box" placeholder="Sufiyan.mujawar@alfanar.com" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Auto-Notify on Expense Upload</label>
-              <select id="notify-enabled-select" class="input-box">
-                <option value="true">Enabled (Notify Automatically)</option>
-                <option value="false">Disabled</option>
-              </select>
-            </div>
+
+      <!-- Deleted Submitted Expense Alerts (In-App Notification for Coordinator/Manager) -->
+      <div id="coord-deleted-alerts-card" class="card hidden" style="background:#fef2f2;border:1.5px solid #fecaca;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#b91c1c;">🗑️ Deleted Submitted Expense Alerts</div>
+            <div style="font-size:11.5px;color:#7f1d1d;">Field team members deleted these previously submitted expense sheets.</div>
           </div>
-          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;">
-            <button type="button" class="btn-emerald" style="padding:7px 14px;font-size:12px;" onclick="saveNotifySettings()">Save Email Settings</button>
-          </div>
+          <button type="button" class="btn-outline" style="padding:5px 10px;font-size:11px;border-color:#fca5a5;color:#b91c1c;" onclick="dismissAllDeletedAlerts()">Acknowledge All</button>
         </div>
+        <div id="coord-deleted-alerts-list"></div>
       </div>
 
-      <!-- Compact Shared PDFs Feed -->
+      <!-- Search & Grouped Submissions List -->
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div>
-            <div style="font-size:15px;font-weight:800;">Shared Expense Sheets & Invoices (PDF)</div>
-            <div style="font-size:11.5px;color:#64748b;">Sorted strictly by upload/share date & time • Tap any PDF to view</div>
+            <div style="font-size:15px;font-weight:800;">Submitted Expense Sheets</div>
+            <div style="font-size:11.5px;color:#64748b;">Tap any person's submission to view Expense Sheet (PDF & Excel) + all supporting invoices & Download All</div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            <button type="button" id="sort-order-btn" class="btn-outline" style="padding:6px 10px;font-size:11.5px;" onclick="toggleShareSortOrder()">Sort: Newest Shared First</button>
+            <button type="button" id="sort-order-btn" class="btn-outline" style="padding:6px 10px;font-size:11.5px;" onclick="toggleShareSortOrder()">Sort: Newest First</button>
             <button type="button" class="btn-outline" style="padding:6px 10px;font-size:11.5px;" onclick="markAllSharesViewed()">Mark All Viewed</button>
+          </div>
+        </div>
+
+        <!-- Search by Person Name or Date -->
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px;margin-bottom:12px;">
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="coord-exp-search-name">Search by Person Name</label>
+              <input id="coord-exp-search-name" type="text" class="input-box" style="padding:8px 10px;font-size:12.5px;" placeholder="e.g., Tech 1 or Engineer 1..." oninput="renderCoordinatorPDFFeed()" />
+            </div>
+            <div>
+              <label class="field-label" for="coord-exp-search-date">Search by Date (Upload or Expense Date)</label>
+              <input id="coord-exp-search-date" type="date" class="input-box" style="padding:8px 10px;font-size:12.5px;" onchange="renderCoordinatorPDFFeed()" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="button" class="btn-outline" style="width:100%;padding:8px 10px;font-size:12px;" onclick="clearCoordExpSearch()">Clear Search Filters</button>
+            </div>
           </div>
         </div>
 
@@ -577,7 +1005,7 @@
             <input id="new-user-name" type="text" class="input-box" placeholder="e.g., Tariq Ali" />
           </div>
           <div class="field-group">
-            <label class="field-label">Role</label>
+            <label class="field-label">Work Designation</label>
             <select id="new-user-role" class="input-box">
               <option value="Site Technician">Site Technician</option>
               <option value="Site Engineer">Site Engineer</option>
@@ -598,7 +1026,10 @@
           </div>
           <div class="field-group">
             <label class="field-label">Assigned Password</label>
-            <input id="new-user-pass" type="text" class="input-box" placeholder="e.g., 1234" />
+            <div class="pass-wrap">
+              <input id="new-user-pass" type="password" class="input-box" placeholder="e.g., 1234" />
+              <button type="button" id="new-user-eye-btn" class="pass-eye-btn" onclick="togglePasswordVisibility('new-user-pass', 'new-user-eye-btn')">👁️</button>
+            </div>
           </div>
           <div class="field-group" style="display:flex;align-items:flex-end;">
             <button type="button" class="btn-primary" onclick="addNewStaff()">Add & Save Member</button>
@@ -607,7 +1038,7 @@
       </div>
 
       <div class="card">
-        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">Active Team</div>
+        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">Active Team (Edit Username & Password)</div>
         <div id="team-roster-list"></div>
       </div>
     </section>
@@ -615,17 +1046,23 @@
   </main>
 </div>
 
-<!-- ==================== CHANGE PASSWORD MODAL ==================== -->
+<!-- ==================== CHANGE OWN PASSWORD MODAL ==================== -->
 <div id="modal-password" class="modal-bg hidden">
   <div class="modal-card">
     <div style="font-size:16px;font-weight:800;margin-bottom:10px;">Change Your Password</div>
     <div class="field-group">
       <label class="field-label">Current Password</label>
-      <input id="cp-old" type="password" class="input-box" />
+      <div class="pass-wrap">
+        <input id="cp-old" type="password" class="input-box" />
+        <button type="button" id="cp-old-eye" class="pass-eye-btn" onclick="togglePasswordVisibility('cp-old', 'cp-old-eye')">👁️</button>
+      </div>
     </div>
     <div class="field-group">
       <label class="field-label">New Password</label>
-      <input id="cp-new" type="password" class="input-box" />
+      <div class="pass-wrap">
+        <input id="cp-new" type="password" class="input-box" />
+        <button type="button" id="cp-new-eye" class="pass-eye-btn" onclick="togglePasswordVisibility('cp-new', 'cp-new-eye')">👁️</button>
+      </div>
     </div>
     <div id="cp-msg" style="font-size:12px;margin-bottom:8px;"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
@@ -635,23 +1072,53 @@
   </div>
 </div>
 
-<!-- ==================== ATTACHMENT / PDF / PHOTO POPUP MODAL ==================== -->
+<!-- ==================== COORDINATOR EDIT MEMBER USERNAME & PASSWORD MODAL ==================== -->
+<div id="modal-edit-member" class="modal-bg hidden" onclick="if(event.target===this) closeModal('modal-edit-member')">
+  <div class="modal-card">
+    <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Edit Team Member Credentials</div>
+    <div id="edit-member-sub" style="font-size:11.5px;color:#64748b;margin-bottom:12px;">Update login username, password, or file number</div>
+    <input id="edit-member-id" type="hidden" />
+    <div class="field-group">
+      <label class="field-label">Username (Login ID)</label>
+      <input id="edit-member-name" type="text" class="input-box" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password</label>
+      <div class="pass-wrap">
+        <input id="edit-member-pass" type="password" class="input-box" />
+        <button type="button" id="edit-member-eye" class="pass-eye-btn" onclick="togglePasswordVisibility('edit-member-pass', 'edit-member-eye')">👁️ Show</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">File No.</label>
+      <input id="edit-member-fileno" type="text" class="input-box" />
+    </div>
+    <div id="edit-member-msg" style="font-size:12px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn-outline" onclick="closeModal('modal-edit-member')">Cancel</button>
+      <button type="button" class="btn-emerald" onclick="saveEditedMember()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ATTACHMENT / SUBMISSION / PHOTO POPUP MODAL ==================== -->
 <div id="modal-viewer" class="modal-bg hidden" onclick="if(event.target===this) closeModal('modal-viewer')">
-  <div class="modal-card" style="max-width:760px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span id="viewer-title" style="font-size:14px;font-weight:800;">Document</span>
+  <div class="modal-card-lg">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;">
+      <span id="viewer-title" style="font-size:15px;font-weight:800;color:#0f172a;">Document</span>
       <button type="button" class="btn-outline" onclick="closeModal('modal-viewer')">Close</button>
     </div>
-    <div id="viewer-body" style="text-align:center;"></div>
+    <div id="viewer-body"></div>
   </div>
 </div>
 
 <script>
-// ==================== 1. STORAGE, SESSION PERSISTENCE & 10-MIN IDLE TIMEOUT ====================
-var STORE_KEY = 'LV_CS_SITE_APP_V5';
-var SESSION_KEY = 'LV_CS_SITE_SESSION_V5';
-var DRAFT_KEY = 'LV_CS_SITE_EXP_DRAFT_V5';
+// ==================== 1. STORAGE, 6-MONTH RETENTION & 10-MIN IDLE TIMEOUT ====================
+var STORE_KEY = 'LV_CS_SITE_APP_V6';
+var SESSION_KEY = 'LV_CS_SITE_SESSION_V6';
+var DRAFT_KEY = 'LV_CS_SITE_EXP_DRAFT_V6';
 var IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+var SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
 var MEMORY_STORE = null;
 
 var ADMIN_ROLES = ['Coordinator', 'Manager', 'Office Engineer'];
@@ -671,12 +1138,22 @@ function isAdminRole(role) {
   return ADMIN_ROLES.indexOf(role) !== -1;
 }
 
+// Helper for Top-Left Header: Keep User Name, Work Designation & File#; remove internal codes (TECH-01, ENG-01, COORD-01, etc.)
+function formatTopLeftIdentity(user) {
+  if (!user) return '';
+  var parts = [];
+  if (user.name) parts.push(user.name);
+  if (user.role) parts.push(user.role);
+  if (user.fileNo) parts.push('File# ' + user.fileNo);
+  return parts.join(' • ');
+}
+
 function getInitialData() {
   return {
     users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
     attendance: [],
     expenses: [],
-    sharedDocs: [],
+    submissions: [],
     notifySettings: {
       email: DEFAULT_EMAIL,
       enabled: true
@@ -684,14 +1161,29 @@ function getInitialData() {
   };
 }
 
+function purgeExpiredSubmissions(db) {
+  if (!db || !Array.isArray(db.submissions)) return false;
+  var now = Date.now();
+  var before = db.submissions.length;
+  db.submissions = db.submissions.filter(function(sub) {
+    var uploadedMs = new Date(sub.sharedAt || sub.updatedAt || now).getTime();
+    if (isNaN(uploadedMs)) return true;
+    return (now - uploadedMs) <= SIX_MONTHS_MS;
+  });
+  return db.submissions.length !== before;
+}
+
 function loadDB() {
-  if (MEMORY_STORE && Array.isArray(MEMORY_STORE.users)) return MEMORY_STORE;
+  if (MEMORY_STORE && Array.isArray(MEMORY_STORE.users)) {
+    if (purgeExpiredSubmissions(MEMORY_STORE)) saveDB(MEMORY_STORE);
+    return MEMORY_STORE;
+  }
   var raw = null;
   try { raw = window.localStorage.getItem(STORE_KEY); } catch (e) {}
   if (!raw) {
     try {
-      if (window.name && window.name.indexOf('LVCS_DATA:') === 0) {
-        raw = window.name.substring(10);
+      if (window.name && window.name.indexOf('LVCS_DATA_V6:') === 0) {
+        raw = window.name.substring(13);
       }
     } catch (e) {}
   }
@@ -699,11 +1191,14 @@ function loadDB() {
     try {
       var parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) {
-        if (!Array.isArray(parsed.sharedDocs)) parsed.sharedDocs = [];
+        if (!Array.isArray(parsed.submissions)) parsed.submissions = [];
+        if (!Array.isArray(parsed.expenses)) parsed.expenses = [];
         if (!parsed.notifySettings || !parsed.notifySettings.email) {
           parsed.notifySettings = { email: DEFAULT_EMAIL, enabled: true };
         }
+        var changed = purgeExpiredSubmissions(parsed);
         MEMORY_STORE = parsed;
+        if (changed) saveDB(MEMORY_STORE);
         return MEMORY_STORE;
       }
     } catch (e) {}
@@ -717,10 +1212,24 @@ function saveDB(db) {
   MEMORY_STORE = db;
   var serialized = JSON.stringify(db);
   try { window.localStorage.setItem(STORE_KEY, serialized); } catch (e) {}
-  try { window.name = 'LVCS_DATA:' + serialized; } catch (e) {}
+  try { window.name = 'LVCS_DATA_V6:' + serialized; } catch (e) {}
 }
 
-// ==================== 2. SESSION & DRAFT RETENTION (10-MINUTE RULE) ====================
+// ==================== 2. PASSWORD VISIBILITY TOGGLE ====================
+function togglePasswordVisibility(inputId, btnId) {
+  var inp = document.getElementById(inputId);
+  var btn = document.getElementById(btnId);
+  if (!inp) return;
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    if (btn) btn.textContent = btn.textContent.indexOf('Show') !== -1 ? '🙈 Hide' : '🙈';
+  } else {
+    inp.type = 'password';
+    if (btn) btn.textContent = btn.textContent.indexOf('Hide') !== -1 ? '👁️ Show' : '👁️';
+  }
+}
+
+// ==================== 3. SESSION & DRAFT RETENTION (10-MINUTE RULE) ====================
 var CURRENT_USER = null;
 var CURRENT_TAB = null;
 
@@ -773,7 +1282,7 @@ function saveExpenseDraft() {
     amount: document.getElementById('exp-amount').value || '',
     currency: document.getElementById('exp-currency').value || 'SAR',
     desc: document.getElementById('exp-desc').value || '',
-    attachments: PENDING_ATTACHMENTS
+    sheetInvoices: SHEET_LEVEL_INVOICES
   };
   try { window.localStorage.setItem(DRAFT_KEY + '_' + CURRENT_USER.id, JSON.stringify(draft)); } catch (e) {}
 }
@@ -790,9 +1299,8 @@ function restoreExpenseDraft() {
     if (d.amount) document.getElementById('exp-amount').value = d.amount;
     if (d.currency) document.getElementById('exp-currency').value = d.currency;
     if (d.desc) document.getElementById('exp-desc').value = d.desc;
-    if (Array.isArray(d.attachments)) {
-      PENDING_ATTACHMENTS = d.attachments;
-      renderPendingAttachments();
+    if (Array.isArray(d.sheetInvoices)) {
+      SHEET_LEVEL_INVOICES = d.sheetInvoices;
     }
   } catch (e) {}
 }
@@ -802,7 +1310,7 @@ function clearExpenseDraft() {
   try { window.localStorage.removeItem(DRAFT_KEY + '_' + CURRENT_USER.id); } catch (e) {}
 }
 
-// ==================== 3. AUTHENTICATION ====================
+// ==================== 4. AUTHENTICATION ====================
 function normKey(str) {
   return String(str || '').trim().toLowerCase().replace(/\s+/g, '');
 }
@@ -864,9 +1372,15 @@ function doLogout(isIdle) {
   clearSessionState();
   CURRENT_USER = null;
   CURRENT_TAB = null;
+  EDITING_SUBMISSION_ID = null;
+  WORKING_EXPENSES = [];
   document.getElementById('app-view').classList.add('hidden');
   document.getElementById('login-view').classList.remove('hidden');
-  document.getElementById('login-password').value = '';
+  var passInp = document.getElementById('login-password');
+  passInp.value = '';
+  passInp.type = 'password';
+  var eyeBtn = document.getElementById('login-eye-btn');
+  if (eyeBtn) eyeBtn.textContent = '👁️ Show';
   if (isIdle) {
     var errEl = document.getElementById('login-error');
     errEl.textContent = 'Session timed out after 10 minutes of inactivity. Please sign in again.';
@@ -877,8 +1391,8 @@ function doLogout(isIdle) {
 function enterApp(restoredTab) {
   document.getElementById('login-view').classList.add('hidden');
   document.getElementById('app-view').classList.remove('hidden');
-  document.getElementById('header-user-name').textContent = CURRENT_USER.name + ' (' + CURRENT_USER.id + ')';
-  document.getElementById('header-user-role').textContent = CURRENT_USER.role + ' • File No: ' + (CURRENT_USER.fileNo || '—');
+  // Top-left header: User Name • Work Designation • File# (no internal TECH-01 / ENG-01 code)
+  document.getElementById('header-user-name').textContent = formatTopLeftIdentity(CURRENT_USER);
 
   var today = getTodayStr();
   document.getElementById('today-date-badge').textContent = today;
@@ -895,6 +1409,8 @@ function enterApp(restoredTab) {
   } else {
     document.getElementById('nav-coord').classList.add('hidden');
     document.getElementById('nav-staff').classList.remove('hidden');
+    var db = loadDB();
+    WORKING_EXPENSES = db.expenses.filter(function(e) { return e.userId === CURRENT_USER.id; });
     restoreExpenseDraft();
     var targetStaffTab = (restoredTab && ['punch', 'myexp'].indexOf(restoredTab) !== -1) ? restoredTab : 'punch';
     switchTab(targetStaffTab);
@@ -919,9 +1435,9 @@ function switchTab(tab) {
   saveSessionState(tab);
 
   if (tab === 'punch') renderStaffAttendance();
-  if (tab === 'myexp') renderStaffExpenseSheet();
+  if (tab === 'myexp') { renderStaffExpenseSheet(); renderStaffSavedSubmissions(); }
   if (tab === 'coord-att') renderCoordinatorAttendance();
-  if (tab === 'coord-exp') { renderNotifySettingsUI(); renderCoordinatorPDFFeed(); }
+  if (tab === 'coord-exp') { renderDeletedExpenseAlerts(); renderCoordinatorPDFFeed(); }
   if (tab === 'coord-team') renderTeamRoster();
 }
 
@@ -960,7 +1476,7 @@ function submitPasswordChange() {
   }, 800);
 }
 
-// ==================== 4. DATE & TIME HELPERS ====================
+// ==================== 5. DATE & TIME HELPERS ====================
 function getTodayStr() {
   var d = new Date();
   var y = d.getFullYear();
@@ -1012,7 +1528,17 @@ function getDatesBetween(startStr, endStr) {
   return list;
 }
 
-// ==================== 5. LIVE CAMERA + 3-STAGE GPS PUNCH ====================
+function getExpiryDateDisplay(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  var exp = new Date(d.getTime() + SIX_MONTHS_MS);
+  var day = String(exp.getDate()).padStart(2, '0');
+  var mon = String(exp.getMonth() + 1).padStart(2, '0');
+  var yr = exp.getFullYear();
+  return day + '-' + mon + '-' + yr;
+}
+
+// ==================== 6. LIVE CAMERA + 3-STAGE GPS PUNCH ====================
 var PUNCH_MODE = null;
 var VIDEO_STREAM = null;
 var NATIVE_SELFIE_DATA = null;
@@ -1092,7 +1618,9 @@ function viewPunchPhoto(attId) {
     ? '<div style="margin-top:6px;"><a href="https://maps.google.com/?q=' + rec.lat + ',' + rec.lng + '" target="_blank" style="color:#0284c7;font-weight:700;font-size:12px;">Open Exact GPS Location on Google Maps</a></div>'
     : '';
   document.getElementById('viewer-body').innerHTML =
-    '<img src="' + rec.photo + '" style="width:100%;max-width:440px;border-radius:12px;border:1px solid #cbd5e1;" />' +
+    '<div style="text-align:center;">' +
+      '<img src="' + rec.photo + '" style="width:100%;max-width:440px;border-radius:12px;border:1px solid #cbd5e1;" />' +
+    '</div>' +
     '<div style="margin-top:10px;text-align:left;background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;font-size:12px;">' +
       '<div><strong>Staff:</strong> ' + rec.userName + ' (' + rec.role + ' • ' + rec.userId + ')</div>' +
       '<div><strong>Date & Time:</strong> ' + rec.date + ' at ' + rec.time + '</div>' +
@@ -1319,46 +1847,52 @@ function captureAndSavePunch() {
   finalizeRecord();
 }
 
-// ==================== 6. EXPENSE RECORD & EMAIL NOTIFICATIONS ====================
-var PENDING_ATTACHMENTS = [];
+// ==================== 7. EXPENSE RECORD (2-STEP EDITABLE WORKFLOW + 6-MONTH RETENTION) ====================
+var WORKING_EXPENSES = [];
+var SHEET_LEVEL_INVOICES = [];
+var EDITING_EXPENSE_ID = null;
+var EDITING_SUBMISSION_ID = null;
 
-function handleInvoiceFiles(ev) {
-  var files = ev.target.files;
-  if (!files || !files.length) return;
-  for (var i = 0; i < files.length; i++) {
-    (function(file) {
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        PENDING_ATTACHMENTS.push({
-          name: file.name,
-          type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
-          data: e.target.result
-        });
-        renderPendingAttachments();
-        saveExpenseDraft();
-      };
-      reader.readAsDataURL(file);
-    })(files[i]);
+function syncWorkingExpensesToDB() {
+  if (!CURRENT_USER || EDITING_SUBMISSION_ID) return;
+  var db = loadDB();
+  db.expenses = db.expenses.filter(function(e) { return e.userId !== CURRENT_USER.id; });
+  for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+    db.expenses.push(WORKING_EXPENSES[i]);
   }
-  ev.target.value = '';
+  saveDB(db);
 }
 
-function renderPendingAttachments() {
-  var box = document.getElementById('pending-attachments-list');
-  var html = '';
-  for (var i = 0; i < PENDING_ATTACHMENTS.length; i++) {
-    var a = PENDING_ATTACHMENTS[i];
-    html += '<span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:4px 8px;border-radius:7px;font-size:11px;display:inline-flex;align-items:center;gap:6px;">' +
-      (a.type.indexOf('pdf') !== -1 ? '📄 ' : '🖼️ ') + a.name +
-      ' <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;" onclick="removePendingAttachment(' + i + ')">×</button></span>';
+function startEditExpenseLine(expId) {
+  var item = null;
+  for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+    if (WORKING_EXPENSES[i].id === expId) { item = WORKING_EXPENSES[i]; break; }
   }
-  box.innerHTML = html;
+  if (!item) return;
+  EDITING_EXPENSE_ID = item.id;
+  document.getElementById('exp-date').value = item.date || getTodayStr();
+  document.getElementById('exp-place').value = item.place || 'Riyadh';
+  document.getElementById('exp-amount').value = item.amountLCV;
+  document.getElementById('exp-currency').value = item.currency || 'SAR';
+  document.getElementById('exp-desc').value = item.description || '';
+
+  var notice = document.getElementById('exp-edit-mode-notice');
+  notice.classList.remove('hidden');
+  document.getElementById('exp-edit-mode-label').innerHTML = '<strong>Editing Expense:</strong> ' + formatDDMMYY(item.date) + ' • ' + item.description;
+  var btn = document.getElementById('btn-save-expense-line');
+  btn.textContent = 'Save Updated Expense Line';
+  btn.style.background = '#0284c7';
+  document.getElementById('exp-desc').focus();
 }
 
-function removePendingAttachment(idx) {
-  PENDING_ATTACHMENTS.splice(idx, 1);
-  renderPendingAttachments();
-  saveExpenseDraft();
+function cancelEditExpenseLine() {
+  EDITING_EXPENSE_ID = null;
+  document.getElementById('exp-amount').value = '';
+  document.getElementById('exp-desc').value = '';
+  document.getElementById('exp-edit-mode-notice').classList.add('hidden');
+  var btn = document.getElementById('btn-save-expense-line');
+  btn.textContent = '+ Add Expense Line Item';
+  btn.style.background = '';
 }
 
 function addExpenseEntry() {
@@ -1369,46 +1903,225 @@ function addExpenseEntry() {
   var descVal = document.getElementById('exp-desc').value.trim();
 
   if (!dateVal || !descVal || isNaN(amtVal) || amtVal <= 0) {
-    alert('Please fill Date, Description, and a valid Amount.');
+    showStaffExpenseBanner('Please fill Date, Description, and a valid Amount.', true);
     return;
   }
 
-  var db = loadDB();
-  db.expenses.push({
-    id: 'EXP-' + Date.now(),
-    userId: CURRENT_USER.id,
-    userName: CURRENT_USER.name,
-    role: CURRENT_USER.role,
-    fileNo: CURRENT_USER.fileNo || '',
-    dep: CURRENT_USER.dep || 'SERVICE',
-    date: dateVal,
-    place: placeVal,
-    description: descVal,
-    exchangeRate: '',
-    currency: currVal,
-    amountFCV: '',
-    amountLCV: amtVal,
-    attachments: PENDING_ATTACHMENTS.slice()
-  });
-  saveDB(db);
+  if (EDITING_EXPENSE_ID) {
+    for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+      if (WORKING_EXPENSES[i].id === EDITING_EXPENSE_ID) {
+        WORKING_EXPENSES[i].date = dateVal;
+        WORKING_EXPENSES[i].place = placeVal;
+        WORKING_EXPENSES[i].description = descVal;
+        WORKING_EXPENSES[i].currency = currVal;
+        WORKING_EXPENSES[i].amountLCV = amtVal;
+        break;
+      }
+    }
+    cancelEditExpenseLine();
+  } else {
+    WORKING_EXPENSES.push({
+      id: 'EXP-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      userId: CURRENT_USER.id,
+      userName: CURRENT_USER.name,
+      role: CURRENT_USER.role,
+      fileNo: CURRENT_USER.fileNo || '',
+      dep: CURRENT_USER.dep || 'SERVICE',
+      date: dateVal,
+      place: placeVal,
+      description: descVal,
+      exchangeRate: '',
+      currency: currVal,
+      amountFCV: '',
+      amountLCV: amtVal,
+      attachments: []
+    });
+    document.getElementById('exp-amount').value = '';
+    document.getElementById('exp-desc').value = '';
+  }
 
-  document.getElementById('exp-amount').value = '';
-  document.getElementById('exp-desc').value = '';
-  PENDING_ATTACHMENTS = [];
-  renderPendingAttachments();
+  syncWorkingExpensesToDB();
   clearExpenseDraft();
   renderStaffExpenseSheet();
 }
 
 function deleteExpense(expId) {
+  if (EDITING_EXPENSE_ID === expId) cancelEditExpenseLine();
+  WORKING_EXPENSES = WORKING_EXPENSES.filter(function(e) { return e.id !== expId; });
+  syncWorkingExpensesToDB();
+  renderStaffExpenseSheet();
+}
+
+function handleStep2InvoiceFiles(ev) {
+  var files = ev.target.files;
+  if (!files || !files.length) return;
+  if (!WORKING_EXPENSES.length) {
+    showStaffExpenseBanner('Please write at least one expense in Step 1 first before uploading supporting invoices.', true);
+    ev.target.value = '';
+    return;
+  }
+
+  var targetSelect = document.getElementById('step2-target-expense');
+  var targetId = targetSelect ? targetSelect.value : 'ALL_SHEET';
+
+  for (var i = 0; i < files.length; i++) {
+    (function(file) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var attObj = {
+          name: file.name,
+          type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+          data: e.target.result
+        };
+        if (targetId === 'ALL_SHEET') {
+          SHEET_LEVEL_INVOICES.push(attObj);
+        } else {
+          var attached = false;
+          for (var k = 0; k < WORKING_EXPENSES.length; k++) {
+            if (WORKING_EXPENSES[k].id === targetId) {
+              if (!Array.isArray(WORKING_EXPENSES[k].attachments)) WORKING_EXPENSES[k].attachments = [];
+              WORKING_EXPENSES[k].attachments.push(attObj);
+              attached = true;
+              break;
+            }
+          }
+          if (!attached) SHEET_LEVEL_INVOICES.push(attObj);
+        }
+        syncWorkingExpensesToDB();
+        saveExpenseDraft();
+        renderStaffExpenseSheet();
+      };
+      reader.readAsDataURL(file);
+    })(files[i]);
+  }
+  ev.target.value = '';
+}
+
+function reassignInvoice(sourceType, expId, attIdx, newTargetId) {
+  var movedAtt = null;
+  if (sourceType === 'SHEET') {
+    movedAtt = SHEET_LEVEL_INVOICES.splice(attIdx, 1)[0];
+  } else {
+    for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+      if (WORKING_EXPENSES[i].id === expId && WORKING_EXPENSES[i].attachments) {
+        movedAtt = WORKING_EXPENSES[i].attachments.splice(attIdx, 1)[0];
+        break;
+      }
+    }
+  }
+  if (!movedAtt) return;
+
+  if (newTargetId === 'ALL_SHEET') {
+    SHEET_LEVEL_INVOICES.push(movedAtt);
+  } else {
+    var placed = false;
+    for (var j = 0; j < WORKING_EXPENSES.length; j++) {
+      if (WORKING_EXPENSES[j].id === newTargetId) {
+        if (!Array.isArray(WORKING_EXPENSES[j].attachments)) WORKING_EXPENSES[j].attachments = [];
+        WORKING_EXPENSES[j].attachments.push(movedAtt);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) SHEET_LEVEL_INVOICES.push(movedAtt);
+  }
+  syncWorkingExpensesToDB();
+  saveExpenseDraft();
+  renderStaffExpenseSheet();
+}
+
+function removeUploadedInvoice(sourceType, expId, attIdx) {
+  if (sourceType === 'SHEET') {
+    SHEET_LEVEL_INVOICES.splice(attIdx, 1);
+  } else {
+    for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+      if (WORKING_EXPENSES[i].id === expId && WORKING_EXPENSES[i].attachments) {
+        WORKING_EXPENSES[i].attachments.splice(attIdx, 1);
+        break;
+      }
+    }
+  }
+  syncWorkingExpensesToDB();
+  saveExpenseDraft();
+  renderStaffExpenseSheet();
+}
+
+function replaceUploadedInvoice(sourceType, expId, attIdx, ev) {
+  var file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var newAtt = {
+      name: file.name,
+      type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+      data: e.target.result
+    };
+    if (sourceType === 'SHEET') {
+      SHEET_LEVEL_INVOICES[attIdx] = newAtt;
+    } else {
+      for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+        if (WORKING_EXPENSES[i].id === expId && WORKING_EXPENSES[i].attachments) {
+          WORKING_EXPENSES[i].attachments[attIdx] = newAtt;
+          break;
+        }
+      }
+    }
+    syncWorkingExpensesToDB();
+    saveExpenseDraft();
+    renderStaffExpenseSheet();
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+}
+
+function getMergedWorkingExpensesForPreviewAndSubmit() {
+  var cloned = JSON.parse(JSON.stringify(WORKING_EXPENSES || []));
+  if (cloned.length > 0 && SHEET_LEVEL_INVOICES.length > 0) {
+    if (!Array.isArray(cloned[0].attachments)) cloned[0].attachments = [];
+    for (var i = 0; i < SHEET_LEVEL_INVOICES.length; i++) {
+      cloned[0].attachments.push(JSON.parse(JSON.stringify(SHEET_LEVEL_INVOICES[i])));
+    }
+  }
+  return cloned;
+}
+
+function loadSubmissionForEditing(subId) {
   var db = loadDB();
-  db.expenses = db.expenses.filter(function(e) { return e.id !== expId; });
-  saveDB(db);
+  var sub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === subId && db.submissions[i].userId === CURRENT_USER.id) {
+      sub = db.submissions[i];
+      break;
+    }
+  }
+  if (!sub) return;
+  cancelEditExpenseLine();
+  EDITING_SUBMISSION_ID = sub.id;
+  WORKING_EXPENSES = JSON.parse(JSON.stringify(sub.entries || []));
+  SHEET_LEVEL_INVOICES = [];
+
+  var banner = document.getElementById('editing-submission-banner');
+  banner.classList.remove('hidden');
+  document.getElementById('editing-submission-title').textContent = 'Editing Expense Sheet (' + sub.periodLabel + ')';
+  document.getElementById('btn-submit-sheet').textContent = 'Save & Re-Submit Updated Sheet';
+  document.getElementById('staff-share-banner').classList.add('hidden');
+  renderStaffExpenseSheet();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelEditingSubmission() {
+  cancelEditExpenseLine();
+  EDITING_SUBMISSION_ID = null;
+  SHEET_LEVEL_INVOICES = [];
+  var db = loadDB();
+  WORKING_EXPENSES = db.expenses.filter(function(e) { return e.userId === CURRENT_USER.id; });
+  document.getElementById('editing-submission-banner').classList.add('hidden');
+  document.getElementById('btn-submit-sheet').textContent = 'Submit Expense Sheet & Invoices';
   renderStaffExpenseSheet();
 }
 
 function buildAlFanarTableHTML(entries, meta) {
-  var sorted = entries.slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
+  var sorted = (entries || []).slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
   var dateFrom = sorted.length ? formatDDMMYYYY(sorted[0].date) : formatDDMMYYYY(getTodayStr());
   var dateTo = sorted.length ? formatDDMMYYYY(sorted[sorted.length - 1].date) : formatDDMMYYYY(getTodayStr());
   var headerCurr = sorted.length ? sorted[0].currency : 'SAR';
@@ -1527,258 +2240,423 @@ function buildAlFanarTableHTML(entries, meta) {
 }
 
 function renderStaffExpenseSheet() {
-  var db = loadDB();
-  var myExp = db.expenses.filter(function(e) { return e.userId === CURRENT_USER.id; });
   var meta = {
     fileNo: CURRENT_USER.fileNo || '',
     name: CURRENT_USER.name,
     dep: CURRENT_USER.dep || 'SERVICE'
   };
-  document.getElementById('staff-alfanar-preview').innerHTML = buildAlFanarTableHTML(myExp, meta);
+  var mergedPreview = getMergedWorkingExpensesForPreviewAndSubmit();
+  document.getElementById('staff-alfanar-preview').innerHTML = buildAlFanarTableHTML(mergedPreview, meta);
+
+  // Update Step 1 counter & editable expense lines list
+  var step1Count = document.getElementById('step1-item-count');
+  if (step1Count) step1Count.textContent = WORKING_EXPENSES.length + ' line item(s) added';
 
   var mHtml = '';
-  for (var i = 0; i < myExp.length; i++) {
-    var e = myExp[i];
-    var attBtns = '';
-    if (e.attachments && e.attachments.length) {
-      for (var k = 0; k < e.attachments.length; k++) {
-        attBtns += '<button type="button" class="btn-outline" style="padding:3px 7px;font-size:10.5px;margin-right:4px;" onclick="viewAttachment(\'' + e.id + '\',' + k + ')">📎 ' + e.attachments[k].name + '</button>';
-      }
+  if (!WORKING_EXPENSES.length) {
+    mHtml = '<div style="font-size:12px;color:#64748b;padding:9px;background:#f8fafc;border-radius:9px;border:1px dashed #cbd5e1;">No expenses added yet. Enter your first expense above.</div>';
+  } else {
+    for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+      var e = WORKING_EXPENSES[i];
+      var invCount = (e.attachments ? e.attachments.length : 0);
+      mHtml += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;margin-top:6px;background:#f8fafc;">' +
+        '<div>' +
+          '<span style="font-size:11px;font-weight:800;color:#059669;">#' + (i + 1) + '</span> ' +
+          '<strong>' + formatDDMMYY(e.date) + '</strong> • ' + e.place + ' • ' + e.description +
+          ' <strong style="color:#0f172a;">(' + Number(e.amountLCV).toFixed(2) + ' ' + e.currency + ')</strong>' +
+          (invCount ? ' <span style="background:#e0f2fe;color:#0369a1;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:4px;">📎 ' + invCount + ' invoice(s)</span>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:5px;">' +
+          '<button type="button" class="btn-outline" style="padding:4px 9px;font-size:11px;" onclick="startEditExpenseLine(\' + e.id + \')">✏️ Edit</button>' +
+          '<button type="button" class="btn-danger-xs" onclick="deleteExpense(\' + e.id + \')">Delete</button>' +
+        '</div>' +
+      '</div>';
     }
-    mHtml += '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid #e2e8f0;border-radius:9px;margin-top:6px;background:#f8fafc;">' +
-      '<div><strong>' + formatDDMMYY(e.date) + '</strong> • ' + e.description + ' (' + Number(e.amountLCV).toFixed(2) + ' ' + e.currency + ')<div style="margin-top:4px;">' + attBtns + '</div></div>' +
-      '<button type="button" class="btn-danger-xs" onclick="deleteExpense(\'' + e.id + '\')">Delete</button>' +
-    '</div>';
   }
   document.getElementById('staff-expense-manage-list').innerHTML = mHtml;
+
+  // Update Step 2 target expense dropdown & editable uploaded invoices list
+  var targetSel = document.getElementById('step2-target-expense');
+  if (targetSel) {
+    var prevVal = targetSel.value;
+    var optsHtml = '';
+    if (!WORKING_EXPENSES.length) {
+      optsHtml = '<option value="ALL_SHEET">— Add expenses in Step 1 first —</option>';
+    } else {
+      for (var t = 0; t < WORKING_EXPENSES.length; t++) {
+        var we = WORKING_EXPENSES[t];
+        optsHtml += '<option value="' + we.id + '">Item #' + (t + 1) + ': ' + formatDDMMYY(we.date) + ' — ' + we.description + ' (' + Number(we.amountLCV).toFixed(2) + ' ' + we.currency + ')</option>';
+      }
+      optsHtml += '<option value="ALL_SHEET">General / Combined Expense Sheet Invoice</option>';
+    }
+    targetSel.innerHTML = optsHtml;
+    if (prevVal && Array.prototype.some.call(targetSel.options, function(o) { return o.value === prevVal; })) {
+      targetSel.value = prevVal;
+    }
+  }
+
+  var allUploaded = [];
+  for (var x = 0; x < WORKING_EXPENSES.length; x++) {
+    var expItem = WORKING_EXPENSES[x];
+    var atts = expItem.attachments || [];
+    for (var y = 0; y < atts.length; y++) {
+      allUploaded.push({
+        sourceType: 'EXP',
+        expId: expItem.id,
+        expLabel: 'Item #' + (x + 1) + ': ' + formatDDMMYY(expItem.date) + ' — ' + expItem.description,
+        attIdx: y,
+        att: atts[y]
+      });
+    }
+  }
+  for (var z = 0; z < SHEET_LEVEL_INVOICES.length; z++) {
+    allUploaded.push({
+      sourceType: 'SHEET',
+      expId: 'ALL_SHEET',
+      expLabel: 'General / Combined Expense Sheet',
+      attIdx: z,
+      att: SHEET_LEVEL_INVOICES[z]
+    });
+  }
+
+  var step2Count = document.getElementById('step2-invoice-count');
+  if (step2Count) step2Count.textContent = allUploaded.length + ' invoice(s) attached';
+
+  var invListBox = document.getElementById('step2-invoices-manage-list');
+  if (invListBox) {
+    if (!allUploaded.length) {
+      invListBox.innerHTML = '<div style="font-size:12px;color:#64748b;padding:9px;background:#f8fafc;border-radius:9px;border:1px dashed #cbd5e1;">No supporting invoices uploaded yet. Upload images or PDFs above after writing your expenses.</div>';
+    } else {
+      var invHtml = '';
+      for (var uIdx = 0; uIdx < allUploaded.length; uIdx++) {
+        var rec = allUploaded[uIdx];
+        var isPdf = rec.att.type && rec.att.type.indexOf('pdf') !== -1;
+
+        var reassignOpts = '';
+        for (var rIdx = 0; rIdx < WORKING_EXPENSES.length; rIdx++) {
+          var rExp = WORKING_EXPENSES[rIdx];
+          var isSel = (rec.sourceType === 'EXP' && rec.expId === rExp.id);
+          reassignOpts += '<option value="' + rExp.id + '"' + (isSel ? ' selected' : '') + '>Item #' + (rIdx + 1) + ': ' + formatDDMMYY(rExp.date) + ' — ' + rExp.description + '</option>';
+        }
+        reassignOpts += '<option value="ALL_SHEET"' + (rec.sourceType === 'SHEET' ? ' selected' : '') + '>General / Combined Sheet</option>';
+
+        invHtml += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;margin-top:6px;background:#f8fafc;">' +
+          '<div style="flex:1;min-width:200px;">' +
+            '<div style="font-size:12.5px;font-weight:800;color:#0f172a;word-break:break-all;">' + (isPdf ? '📄 ' : '🖼️ ') + rec.att.name + '</div>' +
+            '<div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<span style="font-size:11px;color:#475569;">Linked to:</span>' +
+              '<select style="font-size:11px;padding:3px 6px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;" onchange="reassignInvoice(\' + rec.sourceType + \',\' + rec.expId + \',' + rec.attIdx + ',this.value)">' + reassignOpts + '</select>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">' +
+            '<button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="viewUploadedStep2Invoice(\' + rec.sourceType + \',\' + rec.expId + \',' + rec.attIdx + ')">View</button>' +
+            '<label class="btn-outline" style="padding:4px 8px;font-size:11px;cursor:pointer;">🔄 Replace' +
+              '<input type="file" accept="image/*,application/pdf" style="display:none;" onchange="replaceUploadedInvoice(\' + rec.sourceType + \',\' + rec.expId + \',' + rec.attIdx + ',event)" />' +
+            '</label>' +
+            '<button type="button" class="btn-danger-xs" onclick="removeUploadedInvoice(\' + rec.sourceType + \',\' + rec.expId + \',' + rec.attIdx + ')">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }
+      invListBox.innerHTML = invHtml;
+    }
+  }
 }
 
-// ==================== REAL EMAIL DELIVERY ENGINE (FORMSUBMIT + MAILTO + GMAIL) ====================
-function dispatchRealEmail(recipientEmail, subject, plainBody, fieldsObj, onComplete) {
-  var targetEmail = String(recipientEmail || DEFAULT_EMAIL).trim();
-  var endpoint = 'https://formsubmit.co/ajax/' + encodeURIComponent(targetEmail);
-  var payload = Object.assign({
-    _subject: subject,
-    _template: 'table',
-    _captcha: 'false'
-  }, fieldsObj || { Message: plainBody });
-
-  fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(payload)
-  })
-  .then(function(res) { return res.json().catch(function() { return { success: res.ok }; }); })
-  .then(function(data) {
-    var isSuccess = (data && (data.success === 'true' || data.success === true));
-    var msgText = (data && data.message) ? String(data.message) : '';
-    if (onComplete) onComplete({ ok: isSuccess, message: msgText, email: targetEmail });
-  })
-  .catch(function() {
-    if (onComplete) onComplete({ ok: false, message: 'Network/sandbox blocked direct API call; use Outlook/Gmail fallback button.', email: targetEmail });
-  });
+function viewUploadedStep2Invoice(sourceType, expId, attIdx) {
+  var att = null;
+  if (sourceType === 'SHEET') {
+    att = SHEET_LEVEL_INVOICES[attIdx];
+  } else {
+    for (var i = 0; i < WORKING_EXPENSES.length; i++) {
+      if (WORKING_EXPENSES[i].id === expId && WORKING_EXPENSES[i].attachments) {
+        att = WORKING_EXPENSES[i].attachments[attIdx];
+        break;
+      }
+    }
+  }
+  if (!att) return;
+  openSingleAttachmentModal(att);
 }
 
-function submitAndShareExpenseSheet() {
+function openSingleAttachmentModal(att) {
+  document.getElementById('viewer-title').textContent = att.name;
+  var body = document.getElementById('viewer-body');
+  if (att.type && att.type.indexOf('pdf') !== -1) {
+    body.innerHTML = '<div style="text-align:center;"><iframe src="' + att.data + '" style="width:100%;height:480px;border:1px solid #cbd5e1;border-radius:8px;"></iframe>' +
+      '<div style="margin-top:10px;"><a href="' + att.data + '" download="' + att.name + '" class="btn-emerald" style="display:inline-block;text-decoration:none;">Download PDF</a></div></div>';
+  } else {
+    body.innerHTML = '<div style="text-align:center;"><img src="' + att.data + '" style="max-width:100%;max-height:480px;border-radius:8px;" />' +
+      '<div style="margin-top:10px;"><a href="' + att.data + '" download="' + att.name + '" class="btn-emerald" style="display:inline-block;text-decoration:none;">Download Image</a></div></div>';
+  }
+  openModal('modal-viewer');
+}
+
+function renderStaffSavedSubmissions() {
   var db = loadDB();
-  var myExp = db.expenses.filter(function(e) { return e.userId === CURRENT_USER.id; });
-  if (!myExp.length) {
-    alert('Please add at least one expense entry before submitting.');
+  var mySubs = db.submissions.filter(function(s) { return s.userId === CURRENT_USER.id; })
+    .sort(function(a, b) { return new Date(b.sharedAt).getTime() - new Date(a.sharedAt).getTime(); });
+
+  var box = document.getElementById('staff-saved-submissions-list');
+  if (!mySubs.length) {
+    box.innerHTML = '<div style="font-size:12px;color:#64748b;padding:10px;background:#f8fafc;border-radius:9px;">No submitted expense sheets yet.</div>';
     return;
   }
 
-  var nowIso = new Date().toISOString();
-  var sheetFileName = 'Expense_Record_' + CURRENT_USER.name.replace(/\s+/g, '_') + '_' + getTodayStr() + '.pdf';
-  var totalAmt = 0;
-  var curr = myExp[0].currency || 'SAR';
-  for (var i = 0; i < myExp.length; i++) {
-    totalAmt += Number(myExp[i].amountLCV || 0);
+  var html = '';
+  for (var i = 0; i < mySubs.length; i++) {
+    var s = mySubs[i];
+    var invCount = countSubmissionInvoices(s);
+    html += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:7px;background:#f8fafc;">' +
+      '<div>' +
+        '<div style="font-size:13px;font-weight:800;">Period: ' + s.periodLabel + ' • <span style="color:#059669;">' + s.totalAmount + '</span></div>' +
+        '<div style="font-size:11px;color:#475569;margin-top:2px;">Uploaded: ' + formatDateTimeDisplay(s.sharedAt) + ' • ' + invCount + ' supporting invoice(s) • Auto-kept until ' + getExpiryDateDisplay(s.sharedAt) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;">' +
+        '<button type="button" class="btn-outline" style="padding:5px 10px;font-size:11.5px;" onclick="openSubmissionDetailModal(\' + s.id + \', false)">View</button>' +
+        '<button type="button" class="btn-amber" style="padding:5px 10px;font-size:11.5px;" onclick="loadSubmissionForEditing(\' + s.id + \')">✏️ Edit Sheet</button>' +
+        '<button type="button" class="btn-danger-xs" style="padding:5px 10px;font-size:11.5px;" onclick="promptDeleteSubmittedExpense(\' + s.id + \')">🗑️ Delete</button>' +
+      '</div>' +
+    '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function countSubmissionInvoices(sub) {
+  var c = 0;
+  var entries = sub.entries || [];
+  for (var i = 0; i < entries.length; i++) {
+    if (entries[i].attachments) c += entries[i].attachments.length;
+  }
+  return c;
+}
+
+// ==================== 8. SUBMIT EXPENSE SHEET & DELETE (PRE/POST SUBMIT) ====================
+var PENDING_DELETE_SUB_ID = null;
+
+function showStaffExpenseBanner(msgHtml, isError) {
+  var banner = document.getElementById('staff-share-banner');
+  if (!banner) return;
+  banner.style.background = isError ? '#fef2f2' : '#f0fdf4';
+  banner.style.borderColor = isError ? '#fecaca' : '#bbf7d0';
+  banner.style.color = isError ? '#b91c1c' : '#15803d';
+  banner.innerHTML = msgHtml;
+  banner.classList.remove('hidden');
+}
+
+function promptDeletePreparedExpense() {
+  if (!WORKING_EXPENSES.length && !SHEET_LEVEL_INVOICES.length) {
+    showStaffExpenseBanner('No prepared expense items or invoices to delete.', true);
+    return;
+  }
+  document.getElementById('staff-delete-prepared-confirm').classList.remove('hidden');
+}
+
+function cancelDeletePreparedExpense() {
+  document.getElementById('staff-delete-prepared-confirm').classList.add('hidden');
+}
+
+function confirmDeletePreparedExpense() {
+  cancelEditExpenseLine();
+  EDITING_SUBMISSION_ID = null;
+  WORKING_EXPENSES = [];
+  SHEET_LEVEL_INVOICES = [];
+  syncWorkingExpensesToDB();
+  clearExpenseDraft();
+  document.getElementById('staff-delete-prepared-confirm').classList.add('hidden');
+  document.getElementById('editing-submission-banner').classList.add('hidden');
+  document.getElementById('btn-submit-sheet').textContent = 'Submit Expense Sheet & Invoices';
+  renderStaffExpenseSheet();
+  showStaffExpenseBanner('<strong>Prepared Expense Deleted:</strong> All unsent expense items and attached invoices have been cleared.', false);
+}
+
+function promptDeleteSubmittedExpense(subId) {
+  var db = loadDB();
+  var sub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === subId && db.submissions[i].userId === CURRENT_USER.id) {
+      sub = db.submissions[i];
+      break;
+    }
+  }
+  if (!sub) return;
+  PENDING_DELETE_SUB_ID = sub.id;
+  document.getElementById('staff-sub-delete-title').textContent = 'Delete Submitted Expense Sheet (' + sub.periodLabel + ' • ' + sub.totalAmount + ')?';
+  document.getElementById('staff-sub-delete-reason').value = '';
+  document.getElementById('staff-sub-delete-box').classList.remove('hidden');
+  document.getElementById('staff-sub-delete-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function cancelDeleteSubmittedExpense() {
+  PENDING_DELETE_SUB_ID = null;
+  document.getElementById('staff-sub-delete-box').classList.add('hidden');
+}
+
+function confirmDeleteSubmittedExpense() {
+  if (!PENDING_DELETE_SUB_ID) return;
+  var db = loadDB();
+  if (!Array.isArray(db.deletedAlerts)) db.deletedAlerts = [];
+
+  var targetSub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === PENDING_DELETE_SUB_ID && db.submissions[i].userId === CURRENT_USER.id) {
+      targetSub = db.submissions[i];
+      break;
+    }
+  }
+  if (!targetSub) {
+    cancelDeleteSubmittedExpense();
+    return;
   }
 
-  var sheetHtml = document.getElementById('staff-alfanar-preview').innerHTML;
-  var mainDocId = 'DOC-' + Date.now();
-  var attachedCount = 0;
+  var reasonVal = (document.getElementById('staff-sub-delete-reason').value || '').trim();
+  var nowIso = new Date().toISOString();
 
-  db.sharedDocs.push({
-    id: mainDocId,
-    docCategory: 'Expense Record PDF',
-    fileName: sheetFileName,
+  db.submissions = db.submissions.filter(function(s) { return s.id !== targetSub.id; });
+  db.deletedAlerts.unshift({
+    id: 'DEL-' + Date.now(),
+    subId: targetSub.id,
     userId: CURRENT_USER.id,
     userName: CURRENT_USER.name,
     role: CURRENT_USER.role,
+    fileNo: CURRENT_USER.fileNo || '',
+    periodLabel: targetSub.periodLabel,
+    totalAmount: targetSub.totalAmount,
+    deletedAt: nowIso,
+    reason: reasonVal,
+    acknowledged: false
+  });
+
+  if (EDITING_SUBMISSION_ID === targetSub.id) {
+    EDITING_SUBMISSION_ID = null;
+    WORKING_EXPENSES = [];
+    SHEET_LEVEL_INVOICES = [];
+    document.getElementById('editing-submission-banner').classList.add('hidden');
+    document.getElementById('btn-submit-sheet').textContent = 'Submit Expense Sheet & Invoices';
+    renderStaffExpenseSheet();
+  }
+
+  saveDB(db);
+  cancelDeleteSubmittedExpense();
+  renderStaffSavedSubmissions();
+  showStaffExpenseBanner('<strong>Submitted Expense Deleted:</strong> Removed (' + targetSub.periodLabel + ') and posted an in-app deletion alert to the Coordinator/Manager.', false);
+}
+
+function submitAndShareExpenseSheet() {
+  if (!WORKING_EXPENSES.length) {
+    showStaffExpenseBanner('Please add at least one expense entry in Step 1 before submitting.', true);
+    return;
+  }
+
+  var db = loadDB();
+  var nowIso = new Date().toISOString();
+  var mergedEntries = getMergedWorkingExpensesForPreviewAndSubmit();
+  var sorted = mergedEntries.slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
+  var dateFromIso = sorted[0].date;
+  var dateToIso = sorted[sorted.length - 1].date;
+  var periodLabel = (dateFromIso === dateToIso)
+    ? formatDDMMYYYY(dateFromIso)
+    : (formatDDMMYYYY(dateFromIso) + ' to ' + formatDDMMYYYY(dateToIso));
+
+  var totalAmt = 0;
+  var curr = sorted[0].currency || 'SAR';
+  for (var i = 0; i < sorted.length; i++) {
+    totalAmt += Number(sorted[i].amountLCV || 0);
+  }
+
+  var meta = {
+    fileNo: CURRENT_USER.fileNo || '',
+    name: CURRENT_USER.name,
+    dep: CURRENT_USER.dep || 'SERVICE'
+  };
+  var sheetHtml = buildAlFanarTableHTML(sorted, meta);
+  var isUpdate = !!EDITING_SUBMISSION_ID;
+  var subId = EDITING_SUBMISSION_ID || ('SUB-' + Date.now());
+
+  var submissionObj = {
+    id: subId,
+    userId: CURRENT_USER.id,
+    userName: CURRENT_USER.name,
+    role: CURRENT_USER.role,
+    fileNo: CURRENT_USER.fileNo || '',
+    dep: CURRENT_USER.dep || 'SERVICE',
+    dateFrom: dateFromIso,
+    dateTo: dateToIso,
+    periodLabel: periodLabel,
     sharedAt: nowIso,
+    updatedAt: isUpdate ? nowIso : null,
+    isEdited: isUpdate,
     viewed: false,
     viewedAt: null,
-    notified: false,
     totalAmount: totalAmt.toFixed(2) + ' ' + curr,
-    mimeType: 'text/html-pdf',
-    htmlContent: sheetHtml,
-    dataUrl: null
-  });
+    entries: JSON.parse(JSON.stringify(sorted)),
+    htmlContent: sheetHtml
+  };
 
-  // Also add each attached invoice PDF/image as an individual item sorted by shared time
-  for (var j = 0; j < myExp.length; j++) {
-    var entry = myExp[j];
-    if (entry.attachments && entry.attachments.length) {
-      for (var k = 0; k < entry.attachments.length; k++) {
-        var att = entry.attachments[k];
-        attachedCount++;
-        var attFileName = att.name.toLowerCase().endsWith('.pdf') ? att.name : (att.name + '.pdf');
-        db.sharedDocs.push({
-          id: 'DOC-' + (Date.now() + attachedCount),
-          docCategory: 'Invoice PDF',
-          fileName: attFileName,
-          userId: CURRENT_USER.id,
-          userName: CURRENT_USER.name,
-          role: CURRENT_USER.role,
-          sharedAt: nowIso,
-          viewed: false,
-          viewedAt: null,
-          notified: false,
-          totalAmount: Number(entry.amountLCV).toFixed(2) + ' ' + entry.currency,
-          mimeType: att.type,
-          htmlContent: null,
-          dataUrl: att.data
-        });
+  if (isUpdate) {
+    var replaced = false;
+    for (var sIdx = 0; sIdx < db.submissions.length; sIdx++) {
+      if (db.submissions[sIdx].id === subId) {
+        db.submissions[sIdx] = submissionObj;
+        replaced = true;
+        break;
       }
     }
-  }
-
-  var cfg = db.notifySettings || { email: DEFAULT_EMAIL, enabled: true };
-  var notifyEmail = (cfg.email || DEFAULT_EMAIL).trim();
-  var subject = 'LV CS Site app: Expense Record Submitted by ' + CURRENT_USER.name + ' (' + CURRENT_USER.role + ')';
-  var bodyText =
-    'Hello,\n\n' +
-    'A new Expense Record has been submitted in LV CS Site app:\n' +
-    '- Submitted By: ' + CURRENT_USER.name + ' (' + CURRENT_USER.role + ' • ID: ' + CURRENT_USER.id + ')\n' +
-    '- Upload Date & Time: ' + formatDateTimeDisplay(nowIso) + '\n' +
-    '- Expense Sheet PDF: ' + sheetFileName + '\n' +
-    '- Total Amount: ' + totalAmt.toFixed(2) + ' ' + curr + '\n' +
-    '- Supporting Invoice Files Attached: ' + attachedCount + '\n\n' +
-    'Please open LV CS Site app -> Expense Record to view and download the PDFs.';
-
-  var banner = document.getElementById('staff-share-banner');
-  var mailtoUrl = 'mailto:' + encodeURIComponent(notifyEmail) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
-  var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(notifyEmail) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
-
-  if (cfg.enabled && notifyEmail) {
-    for (var m = 0; m < db.sharedDocs.length; m++) {
-      if (db.sharedDocs[m].sharedAt === nowIso) db.sharedDocs[m].notified = true;
-    }
-    saveDB(db);
-
-    banner.innerHTML = '<strong>Submitted!</strong> Sending real email notification to <strong>' + notifyEmail + '</strong>...';
-    banner.classList.remove('hidden');
-
-    dispatchRealEmail(notifyEmail, subject, bodyText, {
-      App: 'LV CS Site app',
-      Submitted_By: CURRENT_USER.name + ' (' + CURRENT_USER.role + ')',
-      Staff_ID: CURRENT_USER.id,
-      Upload_Date_Time: formatDateTimeDisplay(nowIso),
-      Expense_Sheet_PDF: sheetFileName,
-      Total_Amount: totalAmt.toFixed(2) + ' ' + curr,
-      Supporting_Invoices_Count: String(attachedCount)
-    }, function(res) {
-      var deliveryNote = res.ok
-        ? 'Email dispatched to <strong>' + notifyEmail + '</strong>!'
-        : (res.message ? res.message : 'Email notification queued for <strong>' + notifyEmail + '</strong>.');
-      banner.innerHTML =
-        '<strong>Submitted & Shared!</strong> ' + deliveryNote +
-        '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' +
-          '<a href="' + mailtoUrl + '" class="btn-outline" style="text-decoration:none;font-size:11px;padding:4px 9px;">Open Outlook / Mail App</a>' +
-          '<a href="' + gmailUrl + '" target="_blank" class="btn-outline" style="text-decoration:none;font-size:11px;padding:4px 9px;">Open Gmail Web</a>' +
-        '</div>';
-    });
+    if (!replaced) db.submissions.push(submissionObj);
   } else {
-    saveDB(db);
-    banner.innerHTML = '<strong>Submitted & Shared!</strong> Uploaded to Coordinator/Manager Expense Record feed at ' + formatDateTimeDisplay(nowIso) + '.';
-    banner.classList.remove('hidden');
+    db.submissions.push(submissionObj);
+    db.expenses = db.expenses.filter(function(e) { return e.userId !== CURRENT_USER.id; });
   }
-}
 
-function sendRowEmailNotification(docId) {
-  var db = loadDB();
-  var doc = null;
-  for (var i = 0; i < db.sharedDocs.length; i++) {
-    if (db.sharedDocs[i].id === docId) { doc = db.sharedDocs[i]; break; }
-  }
-  if (!doc) return;
-  var cfg = db.notifySettings || { email: DEFAULT_EMAIL, enabled: true };
-  var toAddr = (cfg.email || DEFAULT_EMAIL).trim();
-  var subject = 'LV CS Site app: ' + doc.fileName + ' (' + doc.userName + ')';
-  var body =
-    'Expense Record / Invoice Notification:\n' +
-    '- File Name: ' + doc.fileName + '\n' +
-    '- Uploaded By: ' + doc.userName + ' (' + doc.role + ')\n' +
-    '- Upload Date & Time: ' + formatDateTimeDisplay(doc.sharedAt) + '\n' +
-    '- Amount: ' + doc.totalAmount;
-
-  doc.notified = true;
   saveDB(db);
-  renderCoordinatorPDFFeed();
+  showStaffExpenseBanner(
+    '<strong>' + (isUpdate ? 'Updated & Re-Submitted!' : 'Submitted & Saved!') + '</strong> Saved for 6 months and available in Coordinator/Manager Expense Record (' + formatDateTimeDisplay(nowIso) + ').',
+    false
+  );
 
-  dispatchRealEmail(toAddr, subject, body, {
-    File_Name: doc.fileName,
-    Uploaded_By: doc.userName + ' (' + doc.role + ')',
-    Upload_Date_Time: formatDateTimeDisplay(doc.sharedAt),
-    Amount: doc.totalAmount
-  }, function(res) {
-    if (!res.ok) {
-      window.location.href = 'mailto:' + encodeURIComponent(toAddr) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    } else {
-      alert('Email notification sent to ' + toAddr);
-    }
-  });
+  EDITING_SUBMISSION_ID = null;
+  EDITING_EXPENSE_ID = null;
+  WORKING_EXPENSES = [];
+  SHEET_LEVEL_INVOICES = [];
+  clearExpenseDraft();
+  document.getElementById('editing-submission-banner').classList.add('hidden');
+  document.getElementById('btn-submit-sheet').textContent = 'Submit Expense Sheet & Invoices';
+  renderStaffExpenseSheet();
+  renderStaffSavedSubmissions();
 }
 
-function exportAlFanarExcel(scope) {
-  var htmlContent = document.getElementById('staff-alfanar-preview').innerHTML;
+function downloadExcelFromHtml(tableHtml, filename) {
   var excelDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
     '<head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:Arial,sans-serif;font-size:10pt;}td,th{border:1px solid #000;padding:4px 6px;}.alfanar-yellow{background-color:#FFFF00;font-weight:bold;text-align:center;}</style></head>' +
-    '<body>' + htmlContent + '</body></html>';
+    '<body>' + tableHtml + '</body></html>';
 
   var blob = new Blob([excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
-  a.download = 'Expense_Record_' + getTodayStr() + '.xls';
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
 }
 
-function viewAttachment(expId, attIdx) {
-  var db = loadDB();
-  var exp = null;
-  for (var i = 0; i < db.expenses.length; i++) {
-    if (db.expenses[i].id === expId) { exp = db.expenses[i]; break; }
-  }
-  if (!exp || !exp.attachments || !exp.attachments[attIdx]) return;
-  var att = exp.attachments[attIdx];
-  document.getElementById('viewer-title').textContent = att.name;
-  var body = document.getElementById('viewer-body');
-  if (att.type.indexOf('pdf') !== -1) {
-    body.innerHTML = '<iframe src="' + att.data + '" style="width:100%;height:460px;border:1px solid #cbd5e1;border-radius:8px;"></iframe>' +
-      '<div style="margin-top:8px;"><a href="' + att.data + '" download="' + att.name + '" class="btn-emerald" style="display:inline-block;text-decoration:none;">Download PDF</a></div>';
-  } else {
-    body.innerHTML = '<img src="' + att.data + '" style="max-width:100%;max-height:460px;border-radius:8px;" />' +
-      '<div style="margin-top:8px;"><a href="' + att.data + '" download="' + att.name + '" class="btn-emerald" style="display:inline-block;text-decoration:none;">Download Image</a></div>';
-  }
-  openModal('modal-viewer');
+function exportCurrentStaffExcel() {
+  var htmlContent = document.getElementById('staff-alfanar-preview').innerHTML;
+  downloadExcelFromHtml(htmlContent, 'Expense_Record_' + CURRENT_USER.name.replace(/\s+/g, '_') + '_' + getTodayStr() + '.xls');
 }
 
-// ==================== 7. COORDINATOR / MANAGER COMPACT PDF FEED (SORTED BY SHARE TIME) ====================
+// ==================== 9. COORDINATOR / MANAGER GROUPED SUBMISSIONS, SEARCH & BULK DOWNLOAD ====================
 var SHARE_SORT_DESC = true;
 
 function updateUnviewedBadge() {
   var db = loadDB();
   var unviewedCount = 0;
-  for (var i = 0; i < db.sharedDocs.length; i++) {
-    if (!db.sharedDocs[i].viewed) unviewedCount++;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (!db.submissions[i].viewed) unviewedCount++;
+  }
+  var alerts = Array.isArray(db.deletedAlerts) ? db.deletedAlerts : [];
+  for (var j = 0; j < alerts.length; j++) {
+    if (!alerts[j].acknowledged) unviewedCount++;
   }
   var badge = document.getElementById('unviewed-nav-badge');
   if (!badge) return;
@@ -1790,54 +2668,75 @@ function updateUnviewedBadge() {
   }
 }
 
-function toggleNotifySettings() {
-  var panel = document.getElementById('notify-settings-panel');
-  panel.classList.toggle('hidden');
-}
-
-function renderNotifySettingsUI() {
+function renderDeletedExpenseAlerts() {
   var db = loadDB();
-  var cfg = db.notifySettings || { email: DEFAULT_EMAIL, enabled: true };
-  document.getElementById('notify-email-input').value = cfg.email || DEFAULT_EMAIL;
-  document.getElementById('notify-enabled-select').value = cfg.enabled ? 'true' : 'false';
+  var alerts = Array.isArray(db.deletedAlerts) ? db.deletedAlerts : [];
+  var card = document.getElementById('coord-deleted-alerts-card');
+  var listBox = document.getElementById('coord-deleted-alerts-list');
+  if (!card || !listBox) return;
 
-  var statusLine = document.getElementById('notify-status-line');
-  if (cfg.enabled && cfg.email) {
-    statusLine.innerHTML = 'Active: Alerts sent to <strong>' + cfg.email + '</strong> whenever an Expense Record is uploaded.';
-  } else {
-    statusLine.innerHTML = 'Notifications paused — click <strong>Edit Email Settings</strong> to enable.';
+  var activeAlerts = alerts.filter(function(a) { return !a.acknowledged; });
+  if (!activeAlerts.length) {
+    card.classList.add('hidden');
+    return;
   }
+  card.classList.remove('hidden');
+
+  var html = '';
+  for (var i = 0; i < activeAlerts.length; i++) {
+    var al = activeAlerts[i];
+    html += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border:1px solid #fecaca;border-radius:9px;background:#fff;margin-bottom:6px;">' +
+      '<div>' +
+        '<div style="font-size:13px;font-weight:800;color:#991b1b;">' + al.userName + ' <span style="font-weight:600;color:#475569;">(' + al.role + (al.fileNo ? ' • File# ' + al.fileNo : '') + ')</span></div>' +
+        '<div style="font-size:11.5px;color:#334155;margin-top:2px;">Deleted Expense Period: <strong>' + al.periodLabel + '</strong> (' + al.totalAmount + ') • Deleted at: ' + formatDateTimeDisplay(al.deletedAt) + '</div>' +
+        (al.reason ? '<div style="font-size:11.5px;color:#b91c1c;margin-top:2px;"><strong>Reason:</strong> ' + al.reason + '</div>' : '') +
+      '</div>' +
+      '<button type="button" class="btn-outline" style="padding:4px 9px;font-size:11px;" onclick="dismissDeletedAlert(\'' + al.id + '\')">Dismiss</button>' +
+    '</div>';
+  }
+  listBox.innerHTML = html;
 }
 
-function saveNotifySettings() {
+function dismissDeletedAlert(alertId) {
   var db = loadDB();
-  var emailVal = document.getElementById('notify-email-input').value.trim() || DEFAULT_EMAIL;
-  var enabledVal = document.getElementById('notify-enabled-select').value === 'true';
-
-  db.notifySettings = {
-    email: emailVal,
-    enabled: enabledVal
-  };
+  if (!Array.isArray(db.deletedAlerts)) return;
+  for (var i = 0; i < db.deletedAlerts.length; i++) {
+    if (db.deletedAlerts[i].id === alertId) {
+      db.deletedAlerts[i].acknowledged = true;
+      break;
+    }
+  }
   saveDB(db);
-  renderNotifySettingsUI();
-  document.getElementById('notify-settings-panel').classList.add('hidden');
+  updateUnviewedBadge();
+  renderDeletedExpenseAlerts();
+}
+
+function dismissAllDeletedAlerts() {
+  var db = loadDB();
+  if (!Array.isArray(db.deletedAlerts)) return;
+  for (var i = 0; i < db.deletedAlerts.length; i++) {
+    db.deletedAlerts[i].acknowledged = true;
+  }
+  saveDB(db);
+  updateUnviewedBadge();
+  renderDeletedExpenseAlerts();
 }
 
 function toggleShareSortOrder() {
   SHARE_SORT_DESC = !SHARE_SORT_DESC;
   document.getElementById('sort-order-btn').textContent = SHARE_SORT_DESC
-    ? 'Sort: Newest Shared First'
-    : 'Sort: Oldest Shared First';
+    ? 'Sort: Newest First'
+    : 'Sort: Oldest First';
   renderCoordinatorPDFFeed();
 }
 
 function markAllSharesViewed() {
   var db = loadDB();
   var nowStr = new Date().toISOString();
-  for (var i = 0; i < db.sharedDocs.length; i++) {
-    if (!db.sharedDocs[i].viewed) {
-      db.sharedDocs[i].viewed = true;
-      db.sharedDocs[i].viewedAt = nowStr;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (!db.submissions[i].viewed) {
+      db.submissions[i].viewed = true;
+      db.submissions[i].viewedAt = nowStr;
     }
   }
   saveDB(db);
@@ -1845,9 +2744,31 @@ function markAllSharesViewed() {
   renderCoordinatorPDFFeed();
 }
 
+function clearCoordExpSearch() {
+  document.getElementById('coord-exp-search-name').value = '';
+  document.getElementById('coord-exp-search-date').value = '';
+  renderCoordinatorPDFFeed();
+}
+
 function renderCoordinatorPDFFeed() {
   var db = loadDB();
-  var list = db.sharedDocs.slice().sort(function(a, b) {
+  var nameQuery = (document.getElementById('coord-exp-search-name').value || '').trim().toLowerCase();
+  var dateQuery = (document.getElementById('coord-exp-search-date').value || '').trim();
+
+  var list = db.submissions.filter(function(sub) {
+    if (nameQuery && (sub.userName || '').toLowerCase().indexOf(nameQuery) === -1) {
+      return false;
+    }
+    if (dateQuery) {
+      var uploadDate = (sub.sharedAt || '').slice(0, 10);
+      var inRange = (sub.dateFrom && sub.dateTo && dateQuery >= sub.dateFrom && dateQuery <= sub.dateTo);
+      var matchesEntry = (sub.entries || []).some(function(e) { return e.date === dateQuery; });
+      if (uploadDate !== dateQuery && !inRange && !matchesEntry) {
+        return false;
+      }
+    }
+    return true;
+  }).sort(function(a, b) {
     var tA = new Date(a.sharedAt).getTime() || 0;
     var tB = new Date(b.sharedAt).getTime() || 0;
     return SHARE_SORT_DESC ? (tB - tA) : (tA - tB);
@@ -1856,89 +2777,227 @@ function renderCoordinatorPDFFeed() {
   updateUnviewedBadge();
   var container = document.getElementById('coord-pdf-feed-list');
   if (!list.length) {
-    container.innerHTML = '<div style="padding:18px;text-align:center;font-size:12.5px;color:#64748b;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;">No shared Expense Record PDFs or Invoices yet.</div>';
+    container.innerHTML = '<div style="padding:18px;text-align:center;font-size:12.5px;color:#64748b;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;">No submitted Expense Sheets found matching your filter.</div>';
     return;
   }
 
   var html = '';
   for (var i = 0; i < list.length; i++) {
-    var d = list[i];
-    var isUnviewed = !d.viewed;
-    html += '<div class="pdf-row ' + (isUnviewed ? 'unviewed' : 'viewed') + '">' +
-      '<div style="display:flex;align-items:center;gap:10px;min-width:220px;flex:1;">' +
-        '<span style="font-size:20px;">📄</span>' +
+    var s = list[i];
+    var isUnviewed = !s.viewed;
+    var invCount = countSubmissionInvoices(s);
+    html += '<div class="sub-row ' + (isUnviewed ? 'unviewed' : 'viewed') + '" onclick="openSubmissionDetailModal(\'' + s.id + '\', true)">' +
+      '<div style="display:flex;align-items:center;gap:11px;min-width:220px;flex:1;">' +
+        '<span style="font-size:22px;">📑</span>' +
         '<div>' +
-          '<div style="font-size:13px;font-weight:800;color:#0f172a;">' + d.fileName + '</div>' +
-          '<div style="font-size:11px;color:#475569;margin-top:2px;">' +
-            '<strong>' + d.userName + '</strong> (' + d.role + ') • Uploaded: <strong>' + formatDateTimeDisplay(d.sharedAt) + '</strong>' +
-            (d.totalAmount ? ' • ' + d.totalAmount : '') +
+          '<div style="font-size:14px;font-weight:800;color:#0f172a;">' + s.userName + ' <span style="font-weight:600;color:#0369a1;">• Expense Period: ' + s.periodLabel + '</span></div>' +
+          '<div style="font-size:11.5px;color:#475569;margin-top:2px;">' +
+            'Total: <strong>' + s.totalAmount + '</strong> • ' + invCount + ' Supporting Invoice(s) • Uploaded: ' + formatDateTimeDisplay(s.sharedAt) +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-        (d.notified ? '<span class="badge-notified">Notified</span>' : '') +
+        (s.isEdited ? '<span class="badge-edited">Edited</span>' : '') +
+        
         '<span class="' + (isUnviewed ? 'badge-unviewed' : 'badge-viewed') + '">' + (isUnviewed ? 'Not Viewed' : 'Viewed') + '</span>' +
-        '<button type="button" class="btn-outline" style="padding:5px 9px;font-size:11px;" onclick="sendRowEmailNotification(\'' + d.id + '\')">✉️ Email</button>' +
-        '<button type="button" class="btn-slate" style="padding:6px 11px;font-size:11.5px;" onclick="openSharedPDF(\'' + d.id + '\')">View PDF</button>' +
+        '<button type="button" class="btn-slate" style="padding:6px 11px;font-size:11.5px;" onclick="event.stopPropagation(); openSubmissionDetailModal(\'' + s.id + '\', true)">Open & Download</button>' +
       '</div>' +
     '</div>';
   }
   container.innerHTML = html;
 }
 
-function openSharedPDF(docId) {
+function openSubmissionDetailModal(subId, markAsViewed) {
   var db = loadDB();
-  var doc = null;
-  for (var i = 0; i < db.sharedDocs.length; i++) {
-    if (db.sharedDocs[i].id === docId) {
-      doc = db.sharedDocs[i];
-      if (!doc.viewed) {
-        doc.viewed = true;
-        doc.viewedAt = new Date().toISOString();
+  var sub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === subId) {
+      sub = db.submissions[i];
+      if (markAsViewed && !sub.viewed) {
+        sub.viewed = true;
+        sub.viewedAt = new Date().toISOString();
       }
       break;
     }
   }
-  if (!doc) return;
-  saveDB(db);
-  updateUnviewedBadge();
-  renderCoordinatorPDFFeed();
+  if (!sub) return;
+  if (markAsViewed) {
+    saveDB(db);
+    updateUnviewedBadge();
+    renderCoordinatorPDFFeed();
+  }
 
-  document.getElementById('viewer-title').textContent = doc.fileName + ' • Shared ' + formatDateTimeDisplay(doc.sharedAt);
-  var body = document.getElementById('viewer-body');
-
-  if (doc.htmlContent) {
-    body.innerHTML =
-      '<div id="modal-pdf-sheet" style="overflow-x:auto;border:1px solid #000;background:#fff;padding:6px;text-align:left;">' + doc.htmlContent + '</div>' +
-      '<div style="margin-top:10px;display:flex;justify-content:center;gap:8px;">' +
-        '<button type="button" class="btn-slate" onclick="printModalSheet()">Print / Save PDF</button>' +
-      '</div>';
-  } else if (doc.dataUrl) {
-    if (doc.mimeType && doc.mimeType.indexOf('pdf') !== -1) {
-      body.innerHTML =
-        '<iframe src="' + doc.dataUrl + '" style="width:100%;height:460px;border:1px solid #cbd5e1;border-radius:8px;"></iframe>' +
-        '<div style="margin-top:8px;"><a href="' + doc.dataUrl + '" download="' + doc.fileName + '" class="btn-emerald" style="display:inline-block;text-decoration:none;">Download PDF</a></div>';
-    } else {
-      body.innerHTML =
-        '<img src="' + doc.dataUrl + '" style="max-width:100%;max-height:460px;border-radius:8px;" />' +
-        '<div style="margin-top:8px;"><a href="' + doc.dataUrl + '" download="' + doc.fileName + '" class="btn-emerald" style="display:inline-block;text-decoration:none;">Download File</a></div>';
+  var allAttachments = [];
+  var entries = sub.entries || [];
+  for (var eIdx = 0; eIdx < entries.length; eIdx++) {
+    var atts = entries[eIdx].attachments || [];
+    for (var aIdx = 0; aIdx < atts.length; aIdx++) {
+      allAttachments.push({
+        date: entries[eIdx].date,
+        desc: entries[eIdx].description,
+        name: atts[aIdx].name,
+        type: atts[aIdx].type,
+        data: atts[aIdx].data
+      });
     }
   }
+
+  document.getElementById('viewer-title').textContent = sub.userName + ' — Expense Period: ' + sub.periodLabel + ' (' + sub.totalAmount + ')';
+
+  var actionBarHtml =
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;padding:10px 12px;border-radius:11px;border:1px solid #cbd5e1;margin-bottom:12px;">' +
+      '<div style="font-size:11.5px;color:#475569;">Uploaded: <strong>' + formatDateTimeDisplay(sub.sharedAt) + '</strong> • Retained until <strong>' + getExpiryDateDisplay(sub.sharedAt) + '</strong></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+        '<button type="button" class="btn-blue" style="padding:7px 12px;font-size:12px;" onclick="downloadAllSubmissionFiles(\'' + sub.id + '\')">⬇️ Download All (' + (2 + allAttachments.length) + ' Files)</button>' +
+        '<button type="button" class="btn-emerald" style="padding:7px 12px;font-size:12px;" onclick="downloadSubmissionExcel(\'' + sub.id + '\')">📊 Download Excel (.xls)</button>' +
+        '<button type="button" class="btn-slate" style="padding:7px 12px;font-size:12px;" onclick="printSubmissionPDF(\'' + sub.id + '\')">🖨️ Save / Print PDF</button>' +
+      '</div>' +
+    '</div>';
+
+  var sheetSectionHtml =
+    '<div style="margin-bottom:14px;">' +
+      '<div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">1. Expense Sheet (' + sub.periodLabel + ')</div>' +
+      '<div id="modal-pdf-sheet" style="overflow-x:auto;border:1.5px solid #000;background:#fff;padding:6px;">' + sub.htmlContent + '</div>' +
+    '</div>';
+
+  var invSectionHtml = '<div><div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:8px;">2. Supporting Invoices (' + allAttachments.length + ' Attached for This Submission)</div>';
+  if (!allAttachments.length) {
+    invSectionHtml += '<div style="font-size:12px;color:#64748b;padding:10px;background:#f8fafc;border-radius:9px;">No supporting invoices were attached to this submission.</div>';
+  } else {
+    invSectionHtml += '<div class="grid-2">';
+    for (var k = 0; k < allAttachments.length; k++) {
+      var item = allAttachments[k];
+      var isPdf = item.type && item.type.indexOf('pdf') !== -1;
+      invSectionHtml += '<div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">' +
+          '<div style="font-size:12px;font-weight:800;word-break:break-all;">' + (isPdf ? '📄 ' : '🖼️ ') + item.name + '</div>' +
+          '<a href="' + item.data + '" download="' + item.name + '" class="btn-outline" style="text-decoration:none;padding:4px 8px;font-size:11px;flex-shrink:0;">Download</a>' +
+        '</div>' +
+        '<div style="font-size:11px;color:#64748b;margin-bottom:6px;">' + formatDDMMYY(item.date) + ' • ' + item.desc + '</div>' +
+        (isPdf
+          ? '<iframe src="' + item.data + '" style="width:100%;height:240px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;"></iframe>'
+          : '<img src="' + item.data + '" style="width:100%;max-height:240px;object-fit:contain;border-radius:7px;background:#fff;border:1px solid #e2e8f0;" />') +
+      '</div>';
+    }
+    invSectionHtml += '</div>';
+  }
+  invSectionHtml += '</div>';
+
+  document.getElementById('viewer-body').innerHTML = actionBarHtml + sheetSectionHtml + invSectionHtml;
   openModal('modal-viewer');
 }
 
-function printModalSheet() {
-  var el = document.getElementById('modal-pdf-sheet');
-  if (!el) return;
-  var w = window.open('', '_blank');
-  if (!w) { window.print(); return; }
-  w.document.write('<html><head><title>Expense Record PDF</title><style>table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:11px;}td,th{border:1px solid #000;padding:4px 6px;}.alfanar-yellow{background:#FFFF00 !important;font-weight:bold;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;}</style></head><body>' + el.innerHTML + '</body></html>');
-  w.document.close();
-  w.focus();
-  w.print();
+function downloadSubmissionExcel(subId) {
+  var db = loadDB();
+  var sub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === subId) { sub = db.submissions[i]; break; }
+  }
+  if (!sub) return;
+  var safeName = sub.userName.replace(/\s+/g, '_');
+  var safePeriod = sub.periodLabel.replace(/\s+/g, '_');
+  downloadExcelFromHtml(sub.htmlContent, 'Expense_Record_' + safeName + '_' + safePeriod + '.xls');
 }
 
-// ==================== 8. COORDINATOR / MANAGER ATTENDANCE ====================
+function buildPrintableHtmlDocument(sub) {
+  var allAttachments = [];
+  var entries = sub.entries || [];
+  for (var eIdx = 0; eIdx < entries.length; eIdx++) {
+    var atts = entries[eIdx].attachments || [];
+    for (var aIdx = 0; aIdx < atts.length; aIdx++) {
+      allAttachments.push({
+        date: entries[eIdx].date,
+        desc: entries[eIdx].description,
+        name: atts[aIdx].name,
+        type: atts[aIdx].type,
+        data: atts[aIdx].data
+      });
+    }
+  }
+  var imgsHtml = '';
+  for (var k = 0; k < allAttachments.length; k++) {
+    var att = allAttachments[k];
+    if (!att.type || att.type.indexOf('pdf') === -1) {
+      imgsHtml += '<div style="page-break-before:always;padding-top:12px;">' +
+        '<div style="font-family:Arial,sans-serif;font-size:12px;font-weight:bold;margin-bottom:6px;">Supporting Invoice: ' + att.name + ' (' + formatDDMMYY(att.date) + ' - ' + att.desc + ')</div>' +
+        '<img src="' + att.data + '" style="max-width:100%;max-height:920px;border:1px solid #ccc;" />' +
+      '</div>';
+    }
+  }
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Expense Record - ' + sub.userName + ' (' + sub.periodLabel + ')</title>' +
+    '<style>table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:11px;}td,th{border:1px solid #000;padding:4px 6px;}.alfanar-yellow{background:#FFFF00 !important;font-weight:bold;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;}</style>' +
+    '</head><body>' + sub.htmlContent + imgsHtml + '</body></html>';
+}
+
+function printSubmissionPDF(subId) {
+  var db = loadDB();
+  var sub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === subId) { sub = db.submissions[i]; break; }
+  }
+  if (!sub) return;
+  var fullHtml = buildPrintableHtmlDocument(sub);
+  var w = window.open('', '_blank');
+  if (!w) {
+    window.print();
+    return;
+  }
+  w.document.write(fullHtml);
+  w.document.close();
+  w.focus();
+  setTimeout(function() { w.print(); }, 350);
+}
+
+function downloadAllSubmissionFiles(subId) {
+  var db = loadDB();
+  var sub = null;
+  for (var i = 0; i < db.submissions.length; i++) {
+    if (db.submissions[i].id === subId) { sub = db.submissions[i]; break; }
+  }
+  if (!sub) return;
+
+  var safeName = sub.userName.replace(/\s+/g, '_');
+  var safePeriod = sub.periodLabel.replace(/\s+/g, '_');
+
+  downloadExcelFromHtml(sub.htmlContent, '1_Expense_Sheet_' + safeName + '_' + safePeriod + '.xls');
+
+  var fullDocHtml = buildPrintableHtmlDocument(sub);
+  var pdfBlob = new Blob([fullDocHtml], { type: 'text/html;charset=utf-8;' });
+  var pdfUrl = URL.createObjectURL(pdfBlob);
+  setTimeout(function() {
+    var aPdf = document.createElement('a');
+    aPdf.href = pdfUrl;
+    aPdf.download = '2_Expense_Sheet_PDF_View_' + safeName + '_' + safePeriod + '.html';
+    document.body.appendChild(aPdf);
+    aPdf.click();
+    document.body.removeChild(aPdf);
+    setTimeout(function() { URL.revokeObjectURL(pdfUrl); }, 2000);
+  }, 300);
+
+  var allAttachments = [];
+  var entries = sub.entries || [];
+  for (var eIdx = 0; eIdx < entries.length; eIdx++) {
+    var atts = entries[eIdx].attachments || [];
+    for (var aIdx = 0; aIdx < atts.length; aIdx++) {
+      allAttachments.push(atts[aIdx]);
+    }
+  }
+
+  for (var k = 0; k < allAttachments.length; k++) {
+    (function(att, idx) {
+      setTimeout(function() {
+        var link = document.createElement('a');
+        link.href = att.data;
+        link.download = 'Invoice_' + (idx + 1) + '_' + att.name;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }, 650 + (idx * 450));
+    })(allAttachments[k], k);
+  }
+}
+
+// ==================== 10. COORDINATOR / MANAGER ATTENDANCE ====================
 var ATT_FILTER = 'ALL';
 
 function setAttFilter(flt) {
@@ -2067,22 +3126,10 @@ function exportAttendanceExcel() {
       '<th>Date</th><th>Staff ID</th><th>Name</th><th>Role</th><th>Status</th><th>Punch In Time</th><th>Punch In Location</th><th>Punch Out Time</th><th>Punch Out Location</th><th>Notes</th>' +
     '</tr>' + rows + '</table>';
 
-  var excelDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
-    '<head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:Arial,sans-serif;font-size:10pt;}td,th{border:1px solid #000;padding:5px 7px;}</style></head>' +
-    '<body>' + tableHtml + '</body></html>';
-
-  var blob = new Blob([excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url;
-  a.download = 'LV_CS_Attendance_' + startDate + '_to_' + endDate + '.xls';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadExcelFromHtml(tableHtml, 'LV_CS_Attendance_' + startDate + '_to_' + endDate + '.xls');
 }
 
-// ==================== 9. TEAM & ACCESS MANAGEMENT ====================
+// ==================== 11. TEAM & ACCESS MANAGEMENT ====================
 function addNewStaff() {
   var name = document.getElementById('new-user-name').value.trim();
   var role = document.getElementById('new-user-role').value;
@@ -2118,6 +3165,66 @@ function addNewStaff() {
   renderTeamRoster();
 }
 
+function openEditMemberModal(uid) {
+  var db = loadDB();
+  var target = null;
+  for (var i = 0; i < db.users.length; i++) {
+    if (db.users[i].id === uid) { target = db.users[i]; break; }
+  }
+  if (!target) return;
+
+  document.getElementById('edit-member-id').value = target.id;
+  document.getElementById('edit-member-sub').textContent = 'Work Designation: ' + target.role + ' • File#: ' + (target.fileNo || '—');
+  document.getElementById('edit-member-name').value = target.name;
+  var passInp = document.getElementById('edit-member-pass');
+  passInp.value = target.pass;
+  passInp.type = 'password';
+  document.getElementById('edit-member-eye').textContent = '👁️ Show';
+  document.getElementById('edit-member-fileno').value = target.fileNo || '';
+  document.getElementById('edit-member-msg').textContent = '';
+  openModal('modal-edit-member');
+}
+
+function saveEditedMember() {
+  var uid = document.getElementById('edit-member-id').value;
+  var newName = document.getElementById('edit-member-name').value.trim();
+  var newPass = document.getElementById('edit-member-pass').value.trim();
+  var newFileNo = document.getElementById('edit-member-fileno').value.trim();
+  var msgEl = document.getElementById('edit-member-msg');
+
+  if (!newName) {
+    msgEl.style.color = '#dc2626';
+    msgEl.textContent = 'Username cannot be empty.';
+    return;
+  }
+  if (newPass.length < 3) {
+    msgEl.style.color = '#dc2626';
+    msgEl.textContent = 'Password must be at least 3 characters.';
+    return;
+  }
+
+  var db = loadDB();
+  for (var i = 0; i < db.users.length; i++) {
+    if (db.users[i].id === uid) {
+      db.users[i].name = newName;
+      db.users[i].pass = newPass;
+      db.users[i].fileNo = newFileNo;
+      if (CURRENT_USER && CURRENT_USER.id === uid) {
+        CURRENT_USER.name = newName;
+        CURRENT_USER.pass = newPass;
+        CURRENT_USER.fileNo = newFileNo;
+        document.getElementById('header-user-name').textContent = formatTopLeftIdentity(CURRENT_USER);
+      }
+      break;
+    }
+  }
+  saveDB(db);
+  msgEl.style.color = '#059669';
+  msgEl.textContent = 'Member username & password updated!';
+  renderTeamRoster();
+  setTimeout(function() { closeModal('modal-edit-member'); }, 650);
+}
+
 function removeStaff(uid) {
   var db = loadDB();
   db.users = db.users.filter(function(u) { return u.id !== uid; });
@@ -2138,9 +3245,10 @@ function renderTeamRoster() {
     var u = db.users[i];
     var isSelf = (CURRENT_USER && u.id === CURRENT_USER.id);
     html += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;background:#f8fafc;">' +
-      '<div><strong>' + u.name + '</strong> <span style="font-size:11px;color:#64748b;">(' + u.role + ' • ID: ' + u.id + ' • File: ' + (u.fileNo || '—') + ')</span>' +
+      '<div><strong>' + u.name + '</strong> <span style="font-size:11px;color:#64748b;">(' + u.role + ' • File#: ' + (u.fileNo || '—') + ')</span>' +
       '<div style="font-size:11.5px;font-family:monospace;color:#0f172a;">Password: ' + u.pass + '</div></div>' +
-      '<div style="display:flex;gap:6px;">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+        '<button type="button" class="btn-outline" style="padding:5px 9px;font-size:11px;" onclick="openEditMemberModal(\'' + u.id + '\')">✏️ Edit User/Pass</button>' +
         '<button type="button" class="btn-emerald" style="padding:5px 9px;font-size:11px;" onclick="shareWhatsAppCreds(\'' + u.name.replace(/'/g, "\\'") + '\',\'' + u.pass.replace(/'/g, "\\'") + '\')">Share WhatsApp</button>' +
         (!isSelf ? '<button type="button" class="btn-danger-xs" onclick="removeStaff(\'' + u.id + '\')">Remove</button>' : '') +
       '</div></div>';
@@ -2148,7 +3256,7 @@ function renderTeamRoster() {
   document.getElementById('team-roster-list').innerHTML = html;
 }
 
-// ==================== 10. BOOT & RESTORE SESSION ON REFRESH ====================
+// ==================== 12. BOOT & RESTORE SESSION ON REFRESH ====================
 (function bootApp() {
   var db = loadDB();
   try {
